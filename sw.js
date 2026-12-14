@@ -1,6 +1,8 @@
-// Service worker: deixa o app funcionar sem internet e atualiza quando houver conexão.
-const CACHE = 'jornada-v2';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png'];
+// Service worker: deixa o app funcionar offline.
+// Ao publicar uma nova versão do index.html, aumente o número em VERSION.
+const VERSION = 'v2';
+const CACHE = 'jornada-' + VERSION;
+const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -14,15 +16,12 @@ self.addEventListener('activate', e => {
   );
 });
 
-// Rede primeiro (pega a versão nova); se estiver offline, usa a cópia guardada.
+// Rede primeiro (pega atualizações); se estiver sem internet, usa o cache.
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  if (e.request.method !== 'GET') return;
   e.respondWith(
     fetch(e.request)
-      .then(r => {
-        if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
-        return r;
-      })
+      .then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r; })
       .catch(() => caches.match(e.request).then(r => r || caches.match('./index.html')))
   );
 });
