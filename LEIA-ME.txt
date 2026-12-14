@@ -1,0 +1,24 @@
+MEU CONTROLE DE JORNADA - app para o celular
+
+COMO COLOCAR O ÍCONE NA TELA INICIAL
+O ícone só pode ser criado quando o app está publicado em um endereço (https://...).
+Um arquivo .html aberto direto do celular não permite isso.
+
+Opção mais simples (grátis, 2 minutos) - Netlify Drop:
+ 1. No computador, abra https://app.netlify.com/drop
+ 2. Descompacte este .zip e arraste a PASTA inteira para a página.
+ 3. Você recebe um endereço (ex.: https://nome-aleatorio.netlify.app). Abra no celular.
+
+No celular:
+ - Android (Chrome): aparece o botão "Instalar app" dentro do app (ou menu ⋮ > Instalar app).
+ - iPhone (Safari): Compartilhar > Adicionar à Tela de Início.
+
+IMPORTANTE - SEUS DADOS ANTIGOS
+Os registros ficam guardados no navegador do endereço em que foram criados.
+Ao mudar para o novo endereço, comece assim:
+ 1. Na versão ANTIGA: toque em "Fazer backup".
+ 2. Na versão NOVA: toque em "Restaurar backup" e escolha o arquivo.
+Depois disso, faça backup de vez em quando (o app avisa quando fizer muito tempo).
+
+ARQUIVOS (mantenha todos juntos na mesma pasta)
+ index.html, manifest.webmanifest, sw.js, icon-*.png, apple-touch-icon.png, favicon.png
