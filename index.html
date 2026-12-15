@@ -230,7 +230,7 @@ main h2{font-size:18px}
 <section class="card"><div class="monthbar"><button class="noprint" id="mPrev" aria-label="Mês anterior">‹</button><div class="monthname" id="mTitle"></div><button class="noprint" id="mNext" aria-label="Próximo mês">›</button></div>
 <div class="tabs noprint" id="mViews" style="margin-top:10px"><button data-v="cal" class="on">Calendário</button><button data-v="list">Lista</button></div>
 <label class="field noprint" style="margin-top:10px">Mostrar<select id="mFilter"><option value="all">Tudo</option><option value="Plantão">Só plantão</option><option value="Folga">Só folgas</option><option value="Atestado">Só atestados</option><option value="Férias">Só férias</option><option value="Trabalho">Só quem trabalha</option><option value="Repouso">Só repouso</option></select></label>
-<div id="mCalWrap" style="margin-top:10px"><div class="calendar" id="mCal"></div><div class="help" style="margin-top:8px">Faixa vermelha no nome = também de plantão. Toque em um dia para ver os detalhes.</div><div id="mDetail"></div></div>
+<div id="mCalWrap" style="margin-top:10px"><div class="calendar" id="mCal"></div><div class="help" style="margin-top:8px">Os números mostram quantas pessoas estão em cada situação no dia (quem está de plantão e também trabalha conta nas duas). Toque no dia para ver os nomes.</div><div id="mDetail"></div></div>
 <div id="mDays" style="margin-top:8px"></div></section>
 </div>
 <div class="toast noprint" id="toast" role="status" aria-live="polite"></div>
@@ -736,6 +736,7 @@ $('mgrFile').onchange=async e=>{
  mgSave();mgRender();
  toast((ok.length?ok.length+' escala(s) importada(s)':'Nenhuma escala importada')+(bad?' · '+bad+' arquivo(s) inválido(s)':''));
 };
+const MG_SHORT={'Plantão':'Plant.',Atestado:'Atest.',Afastamento:'Afast.','Férias':'Fér.',Trabalho:'Trab.'};
 let mgView='cal',mgDay='';
 function mgGroups(mem,k){const g={};mem.forEach(([id,p])=>{const o=p.months[mgYM]&&p.months[mgYM].days[k];if(!o)return;if(o.p||o.s==='Plantão')(g['Plantão']=g['Plantão']||[]).push(p.name+(o.t?' '+o.t:''));if(o.s!=='Plantão')(g[o.s]=g[o.s]||[]).push(p.name)});return g}
 function mgRow(k,g,todayKey,all){
@@ -756,7 +757,7 @@ function mgRender(){
   const k=keyDate(y,m,d);
   if(mgView==='list')list+=mgRow(k,mgGroups(mem,k),todayKey);
   else{
-   const chips=mem.map(([id,p])=>{const o=p.months[mgYM]&&p.months[mgYM].days[k];if(!o)return '';const pl=o.p||o.s==='Plantão';if(!(mgFilter==='all'||(mgFilter==='Plantão'?pl:o.s===mgFilter)))return '';return '<span class="cc" data-status="'+o.s+'"'+(pl&&o.s!=='Plantão'?' data-p="1"':'')+'>'+escapeHtml(p.name.split(' ')[0])+'</span>'}).join('');
+   const g=mgGroups(mem,k),chips=MG_ORDER.filter(x=>g[x]&&(mgFilter==='all'?!['Repouso','Feriado','Outro'].includes(x):mgFilter===x)).map(x=>'<span class="cc" data-status="'+x+'"><b>'+g[x].length+'</b> '+(MG_SHORT[x]||x)+'</span>').join('');
    cal+='<button class="mcell'+(k===todayKey?' today':'')+(k===mgDay?' sel':'')+'" data-k="'+k+'"><span class="n">'+d+'</span>'+chips+'</button>';
   }
  }
