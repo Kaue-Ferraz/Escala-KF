@@ -155,6 +155,12 @@ main h2{font-size:18px}
 .mday{display:flex;gap:10px;border-top:1px solid var(--line);padding:8px 2px;align-items:flex-start}.mday>b{flex:0 0 76px;font-size:13px;padding-top:2px}.mday.today>b{color:var(--green)}
 .mgs{display:flex;flex-wrap:wrap;gap:5px;flex:1;min-width:0}
 .mg{background:var(--c);border:1px solid var(--b);border-radius:8px;padding:2px 8px;font-size:13px;overflow-wrap:anywhere;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.mcell{min-height:74px;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--card);display:flex;flex-direction:column;gap:2px;align-items:stretch;text-align:left;font-weight:400;overflow:hidden}
+.mcell .n{font-size:12px;font-weight:700}
+.mcell.today{outline:3px solid var(--green);outline-offset:-1px}.mcell.sel{border-color:var(--green);border-width:2px}
+.cc{display:block;background:var(--c);border:1px solid var(--b);border-radius:4px;padding:0 3px;font-size:10px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cc[data-p]{border-bottom:3px solid #e2605f}
+@media(min-width:650px){.mcell{min-height:96px}.cc{font-size:12px;padding:1px 5px}}
 </style></head>
 <body><main>
 <section class="card warn noprint" id="warn" hidden role="alert"><p id="warnText"></p><button class="subtle" id="warnClose">Entendi</button></section>
@@ -222,7 +228,9 @@ main h2{font-size:18px}
 <div class="actions" style="margin-top:10px"><button class="primary" id="mgrImport">Importar escalas</button></div>
 <input type="file" id="mgrFile" accept=".json,application/json" multiple hidden></section>
 <section class="card"><div class="monthbar"><button class="noprint" id="mPrev" aria-label="Mês anterior">‹</button><div class="monthname" id="mTitle"></div><button class="noprint" id="mNext" aria-label="Próximo mês">›</button></div>
+<div class="tabs noprint" id="mViews" style="margin-top:10px"><button data-v="cal" class="on">Calendário</button><button data-v="list">Lista</button></div>
 <label class="field noprint" style="margin-top:10px">Mostrar<select id="mFilter"><option value="all">Tudo</option><option value="Plantão">Só plantão</option><option value="Folga">Só folgas</option><option value="Atestado">Só atestados</option><option value="Férias">Só férias</option><option value="Trabalho">Só quem trabalha</option><option value="Repouso">Só repouso</option></select></label>
+<div id="mCalWrap" style="margin-top:10px"><div class="calendar" id="mCal"></div><div class="help" style="margin-top:8px">Faixa vermelha no nome = também de plantão. Toque em um dia para ver os detalhes.</div><div id="mDetail"></div></div>
 <div id="mDays" style="margin-top:8px"></div></section>
 </div>
 <div class="toast noprint" id="toast" role="status" aria-live="polite"></div>
@@ -728,29 +736,43 @@ $('mgrFile').onchange=async e=>{
  mgSave();mgRender();
  toast((ok.length?ok.length+' escala(s) importada(s)':'Nenhuma escala importada')+(bad?' · '+bad+' arquivo(s) inválido(s)':''));
 };
+let mgView='cal',mgDay='';
+function mgGroups(mem,k){const g={};mem.forEach(([id,p])=>{const o=p.months[mgYM]&&p.months[mgYM].days[k];if(!o)return;if(o.p||o.s==='Plantão')(g['Plantão']=g['Plantão']||[]).push(p.name+(o.t?' '+o.t:''));if(o.s!=='Plantão')(g[o.s]=g[o.s]||[]).push(p.name)});return g}
+function mgRow(k,g,todayKey,all){
+ const gs=MG_ORDER.filter(s=>g[s]&&(all||mgFilter==='all'||mgFilter===s));if(!gs.length)return '';
+ const [y,mo,d]=k.split('-').map(Number);
+ return '<div class="mday'+(k===todayKey?' today':'')+'"><b>'+pad(d)+'/'+pad(mo)+' '+weekdays[new Date(y,mo-1,d).getDay()]+'</b><div class="mgs">'+gs.map(s=>'<span class="mg" data-status="'+s+'"><b>'+escapeHtml(stLabel(s))+':</b> '+g[s].map(escapeHtml).join(', ')+'</span>').join('')+'</div></div>';
+}
 function mgRender(){
  const [y,mo]=mgYM.split('-').map(Number),m=mo-1,mem=Object.entries(mg.team).sort((a,b)=>a[1].name.localeCompare(b[1].name,'pt-BR'));
  $('mTitle').textContent=months[m][0].toUpperCase()+months[m].slice(1)+' de '+y;
  $('mMembers').innerHTML=mem.length?mem.map(([id,p])=>{const r=p.months[mgYM];return '<div class="hrow"><span><b>'+escapeHtml(p.name)+'</b> · '+(r?'<span class="ok">recebida em '+new Date(r.at).toLocaleDateString('pt-BR')+'</span>':'<span class="bad">sem escala deste mês</span>')+'</span><button class="danger" data-rm="'+escapeHtml(id)+'">Remover</button></div>'}).join(''):'<div class="help">Nenhum funcionário ainda. Toque em "Importar escalas" e escolha os arquivos recebidos.</div>';
- const todayKey=keyOf(new Date());let h='';
- for(let d=1,n=new Date(y,m+1,0).getDate();d<=n;d++){
-  const k=keyDate(y,m,d),g={};
-  mem.forEach(([id,p])=>{const o=p.months[mgYM]&&p.months[mgYM].days[k];if(!o)return;
-   if(o.p||o.s==='Plantão')(g['Plantão']=g['Plantão']||[]).push(p.name+(o.t?' '+o.t:''));
-   if(o.s!=='Plantão')(g[o.s]=g[o.s]||[]).push(p.name)});
-  const gs=MG_ORDER.filter(s=>g[s]&&(mgFilter==='all'||mgFilter===s));
-  if(!gs.length)continue;
-  h+='<div class="mday'+(k===todayKey?' today':'')+'"><b>'+pad(d)+'/'+pad(m+1)+' '+weekdays[new Date(y,m,d).getDay()]+'</b><div class="mgs">'+gs.map(s=>'<span class="mg" data-status="'+s+'"><b>'+escapeHtml(stLabel(s))+':</b> '+g[s].map(escapeHtml).join(', ')+'</span>').join('')+'</div></div>';
+ document.querySelectorAll('#mViews button').forEach(b=>{const on=b.dataset.v===mgView;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ $('mCalWrap').hidden=mgView!=='cal';$('mDays').hidden=mgView!=='list';
+ const todayKey=keyOf(new Date()),n=new Date(y,m+1,0).getDate();
+ if(mgDay.slice(0,7)!==mgYM)mgDay=todayKey.slice(0,7)===mgYM?todayKey:'';
+ let list='',cal=weekdays.map(x=>'<div class="weekday">'+x+'</div>').join('')+'<div class="day empty"></div>'.repeat(new Date(y,m,1).getDay());
+ for(let d=1;d<=n;d++){
+  const k=keyDate(y,m,d);
+  if(mgView==='list')list+=mgRow(k,mgGroups(mem,k),todayKey);
+  else{
+   const chips=mem.map(([id,p])=>{const o=p.months[mgYM]&&p.months[mgYM].days[k];if(!o)return '';const pl=o.p||o.s==='Plantão';if(!(mgFilter==='all'||(mgFilter==='Plantão'?pl:o.s===mgFilter)))return '';return '<span class="cc" data-status="'+o.s+'"'+(pl&&o.s!=='Plantão'?' data-p="1"':'')+'>'+escapeHtml(p.name.split(' ')[0])+'</span>'}).join('');
+   cal+='<button class="mcell'+(k===todayKey?' today':'')+(k===mgDay?' sel':'')+'" data-k="'+k+'"><span class="n">'+d+'</span>'+chips+'</button>';
+  }
  }
- $('mDays').innerHTML=h||'<div class="help">'+(mem.length?'Nada para mostrar neste mês com esse filtro.':'')+'</div>';
+ $('mCal').innerHTML=cal;
+ $('mDetail').innerHTML=mgDay?'<div class="sub">Dia selecionado</div>'+(mgRow(mgDay,mgGroups(mem,mgDay),todayKey,true)||'<div class="help">Sem informações neste dia.</div>'):'';
+ $('mDays').innerHTML=list||'<div class="help">'+(mem.length?'Nada para mostrar neste mês com esse filtro.':'')+'</div>';
 }
+$('mCal').addEventListener('click',e=>{const c=e.target.closest('[data-k]');if(c){mgDay=c.dataset.k;mgRender()}});
+document.querySelectorAll('#mViews button').forEach(b=>b.onclick=()=>{mgView=b.dataset.v;ls('jornada_kf_mview',mgView);mgRender()});
 $('mPrev').onclick=()=>{const [y,mo]=mgYM.split('-').map(Number),d=new Date(y,mo-2,1);mgYM=d.getFullYear()+'-'+pad(d.getMonth()+1);mgRender()};
 $('mNext').onclick=()=>{const [y,mo]=mgYM.split('-').map(Number),d=new Date(y,mo,1);mgYM=d.getFullYear()+'-'+pad(d.getMonth()+1);mgRender()};
 $('mFilter').onchange=()=>{mgFilter=$('mFilter').value;mgRender()};
 $('mMembers').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const p=mg.team[b.dataset.rm];if(!p||!confirm('Remover '+p.name+' e todas as escalas importadas dele?'))return;delete mg.team[b.dataset.rm];mgSave();mgRender()});
 function showTab(t){$('viewMine').hidden=t!=='mine';$('viewMgr').hidden=t!=='mgr';document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.tab===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});ls('jornada_kf_tab',t);if(t==='mgr')mgRender()}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-function initMgr(){mgLoad();const n=new Date();mgYM=n.getFullYear()+'-'+pad(n.getMonth()+1);showTab(ls('jornada_kf_tab')==='mgr'?'mgr':'mine')}
+function initMgr(){mgLoad();mgView=ls('jornada_kf_mview')==='list'?'list':'cal';const n=new Date();mgYM=n.getFullYear()+'-'+pad(n.getMonth()+1);showTab(ls('jornada_kf_tab')==='mgr'?'mgr':'mine')}
 
 /* ---------- início ---------- */
 document.querySelectorAll('details.fold[id]').forEach(el=>{const s=ls('jornada_kf_fold_'+el.id);if(s==='1')el.open=true;else if(s==='0')el.open=false;el.addEventListener('toggle',()=>ls('jornada_kf_fold_'+el.id,el.open?'1':'0'))});
