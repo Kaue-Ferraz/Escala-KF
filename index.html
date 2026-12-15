@@ -53,6 +53,7 @@ button{cursor:pointer;font-weight:600}
 [data-status="Atestado"]{--c:#ffd3ea;--b:#e58bbd}
 [data-status="Consulta"]{--c:#c9f0f5;--b:#62bfcc}
 [data-status="Outro"]{--c:#f3e4d7;--b:#bfa288}
+[data-status="Implantação"]{--c:#e1f2a6;--b:#a8c93f}
 .day[data-status]{background:var(--c);border-color:var(--b)}
 .day[data-duty="1"]:not([data-status="Plantão"]){background:linear-gradient(180deg,var(--c) 62%,#ffc9c9 62%);border-color:#e2605f}
 .day[data-duty="1"]:not([data-status="Plantão"]) .tag{margin-top:auto}
@@ -145,6 +146,7 @@ main h2{font-size:18px}
 [data-theme="dark"] [data-status="Atestado"]{--c:#5a2442;--b:#b5628f}
 [data-theme="dark"] [data-status="Consulta"]{--c:#16474f;--b:#3f94a1}
 [data-theme="dark"] [data-status="Outro"]{--c:#453527;--b:#8c7158}
+[data-theme="dark"] [data-status="Implantação"]{--c:#3d4a14;--b:#8fa83a}
 [data-theme="dark"] .day[data-status]{background:var(--c);border-color:var(--b)}
 [data-theme="dark"] .day[data-duty="1"]:not([data-status="Plantão"]){background:linear-gradient(180deg,var(--c) 62%,#5c2526 62%);border-color:#c0524f}
 [data-theme="dark"] .day .tag{color:#ffc4c0}
@@ -174,7 +176,7 @@ main h2{font-size:18px}
 
 <section class="card"><div class="monthbar"><button class="noprint" id="prev" aria-label="Mês anterior">‹</button><div class="monthname" id="monthTitle"></div><button class="subtle noprint" id="today" aria-label="Ir para hoje">Hoje</button><button class="noprint" id="next" aria-label="Próximo mês">›</button></div>
 <div class="calendar" id="calendar" style="margin-top:10px"></div>
-<div class="legend" style="margin-top:12px"><span data-status="Trabalho"><i class="dot"></i>Trabalho</span><span data-status="Folga"><i class="dot"></i>Folga</span><span data-status="Repouso"><i class="dot"></i>Repouso</span><span data-status="Plantão"><i class="dot"></i>Plantão</span><span data-status="Feriado"><i class="dot"></i>Feriado</span><span data-status="Férias"><i class="dot"></i>Férias</span><span data-status="Afastamento"><i class="dot"></i>Afastamento</span><span data-status="Atestado"><i class="dot"></i>Atestado</span><span data-status="Consulta"><i class="dot"></i>Consulta médica</span><span data-status="Outro"><i class="dot"></i>Outro</span><span>Faixa vermelha embaixo = também há plantão</span><span>● = tem observação</span></div>
+<div class="legend" style="margin-top:12px"><span data-status="Trabalho"><i class="dot"></i>Trabalho</span><span data-status="Implantação"><i class="dot"></i>Implantação</span><span data-status="Folga"><i class="dot"></i>Folga</span><span data-status="Repouso"><i class="dot"></i>Repouso</span><span data-status="Plantão"><i class="dot"></i>Plantão</span><span data-status="Feriado"><i class="dot"></i>Feriado</span><span data-status="Férias"><i class="dot"></i>Férias</span><span data-status="Afastamento"><i class="dot"></i>Afastamento</span><span data-status="Atestado"><i class="dot"></i>Atestado</span><span data-status="Consulta"><i class="dot"></i>Consulta médica</span><span data-status="Outro"><i class="dot"></i>Outro</span><span>Faixa vermelha embaixo = também há plantão</span><span>● = tem observação</span></div>
 <div class="help noprint" style="margin-top:8px">Toque em um dia para ver os detalhes ou alterar. Os dias começam conforme a escala em "Configurações da escala".</div></section>
 
 <section class="card"><h2 style="margin:0 0 10px">Resumo do mês</h2><div class="stats"><div class="stat" data-status="Trabalho"><b id="worked">0</b><span>Dias de trabalho</span></div><div class="stat" data-status="Folga"><b id="off">0</b><span>Folgas</span></div><div class="stat" data-status="Repouso"><b id="rest">0</b><span id="restLbl">Repousos</span></div><div class="stat" data-status="Plantão"><b id="duty">0</b><span>Dias com plantão</span></div><div class="stat" data-status="Trabalho"><b id="hours">0h</b><span>Horas trabalhadas</span></div><div class="stat" data-status="Plantão"><b id="dutyHours">0h</b><span>Horas de plantão</span></div></div><div class="help" id="otherSummary" style="margin-top:9px"></div></section>
@@ -229,7 +231,7 @@ main h2{font-size:18px}
 <input type="file" id="mgrFile" accept=".json,application/json" multiple hidden></section>
 <section class="card"><div class="monthbar"><button class="noprint" id="mPrev" aria-label="Mês anterior">‹</button><div class="monthname" id="mTitle"></div><button class="noprint" id="mNext" aria-label="Próximo mês">›</button></div>
 <div class="tabs noprint" id="mViews" style="margin-top:10px"><button data-v="cal" class="on">Calendário</button><button data-v="list">Lista</button></div>
-<label class="field noprint" style="margin-top:10px">Mostrar<select id="mFilter"><option value="all">Tudo</option><option value="Plantão">Só plantão</option><option value="Folga">Só folgas</option><option value="Atestado">Só atestados</option><option value="Férias">Só férias</option><option value="Trabalho">Só quem trabalha</option><option value="Repouso">Só repouso</option></select></label>
+<label class="field noprint" style="margin-top:10px">Mostrar<select id="mFilter"><option value="all">Tudo</option><option value="Plantão">Só plantão</option><option value="Folga">Só folgas</option><option value="Atestado">Só atestados</option><option value="Férias">Só férias</option><option value="Implantação">Só implantação</option><option value="Trabalho">Só quem trabalha</option><option value="Repouso">Só repouso</option></select></label>
 <div id="mCalWrap" style="margin-top:10px"><div class="calendar" id="mCal"></div><div class="help" style="margin-top:8px">Os números mostram quantas pessoas estão em cada situação no dia (quem está de plantão e também trabalha conta nas duas). Toque no dia para ver os nomes.</div><div id="mDetail"></div></div>
 <div id="mDays" style="margin-top:8px"></div></section>
 </div>
@@ -239,11 +241,12 @@ main h2{font-size:18px}
 </main>
 
 <div class="modal" id="modal"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dayTitle"><div class="shead"><h2 id="dayTitle">Editar dia</h2><button class="close noprint" id="close">Fechar ✕</button></div><div class="sbody">
-<label class="field">Situação do dia<select id="status"><option>Trabalho</option><option>Folga</option><option>Repouso</option><option value="Plantão">Somente plantão</option><option>Feriado</option><option>Férias</option><option>Afastamento</option><option value="Atestado">Atestado</option><option value="Consulta">Consulta médica</option><option>Outro</option></select></label>
+<label class="field">Situação do dia<select id="status"><option>Trabalho</option><option>Implantação</option><option>Folga</option><option>Repouso</option><option value="Plantão">Somente plantão</option><option>Feriado</option><option>Férias</option><option>Afastamento</option><option value="Atestado">Atestado</option><option value="Consulta">Consulta médica</option><option>Outro</option></select></label>
 <label class="field check" id="dutyCheck"><input id="dutyEnabled" type="checkbox"> Também estou de plantão (sobreaviso) neste dia</label>
 <div id="workTimes"><div class="row"><label class="field">Entrada<input id="start" type="time"></label><label class="field">Saída<input id="end" type="time"></label><label class="field">Intervalo (min)<input id="break" type="number" min="0" max="720" inputmode="numeric"></label></div><div class="help" id="dayHours"></div></div>
 <div id="consTimes" hidden><div class="help" style="margin:8px 0">Informe a jornada normal acima e o horário da consulta abaixo.</div><div class="row"><label class="field">Consulta – início<input id="consStart" type="time"></label><label class="field">Consulta – fim<input id="consEnd" type="time"></label></div><label class="field check"><input id="consDeduct" type="checkbox" checked> Descontar o tempo da consulta das horas trabalhadas</label><div class="help">Desmarque quando a consulta não deve ser descontada (ex.: abonada ou compensada).</div></div>
 <div id="atestadoHelp" class="help" hidden style="margin:8px 0">Para atestado de vários dias, use "Repetir até" no fim desta tela.</div>
+<div id="implHelp" class="help" hidden style="margin:8px 0">Implantação não tem horário fixo: por padrão conta a jornada normal do dia. Ajuste entrada, saída e intervalo se precisar.</div>
 <div id="dutyTimes" hidden><div class="help" style="margin:8px 0">Horários de plantão. São somados à parte, nunca nas horas trabalhadas. Deixe em branco o período que não usar.</div><div class="row"><label class="field">Plantão 1 – início<input id="dutyStart1" type="time"></label><label class="field">Plantão 1 – fim<input id="dutyEnd1" type="time"></label></div><div class="row"><label class="field">Plantão 2 – início<input id="dutyStart2" type="time"></label><label class="field">Plantão 2 – fim<input id="dutyEnd2" type="time"></label></div></div>
 <label class="field">Observações<textarea id="note" maxlength="300" placeholder="Ex.: home office, troca de dia, motivo da folga..."></textarea></label>
 <label class="field">Repetir até (opcional, útil para férias, atestados e afastamentos)<input id="until" type="date"></label>
@@ -257,7 +260,8 @@ const KEY='meu_controle_jornada_v1',BK_KEY='meu_controle_jornada_ultimo_backup';
 const $=id=>document.getElementById(id);
 const weekdays=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const months=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-const STATUSES=['Trabalho','Folga','Repouso','Plantão','Feriado','Férias','Afastamento','Atestado','Consulta','Outro'];
+const isWork=s=>s==='Trabalho'||s==='Consulta'||s==='Implantação';
+const STATUSES=['Trabalho','Implantação','Folga','Repouso','Plantão','Feriado','Férias','Afastamento','Atestado','Consulta','Outro'];
 const LABEL={Consulta:'Consulta médica'};
 const SHORT={Afastamento:'Afast.',Atestado:'Atest.'};
 const stLabel=s=>LABEL[s]||s;
@@ -377,7 +381,7 @@ function clean(k,raw){
  const base=defaultDay(k),r=raw&&typeof raw==='object'?raw:{};
  const status=STATUSES.includes(r.status)?r.status:base.status;
  const v={status,start:'',end:'',note:String(r.note===undefined?base.note:r.note).slice(0,300),dutyEnabled:status==='Plantão'||!!r.dutyEnabled};
- if(status==='Trabalho'||status==='Consulta'){
+ if(isWork(status)){
   const w=workDef(k);
   v.start=isTime(r.start)?r.start:(r.start===''?'':w.start);
   v.end=isTime(r.end)?r.end:(r.end===''?'':w.end);
@@ -396,7 +400,7 @@ function normalizeAll(days){const src=days&&typeof days==='object'?days:{};data.
 function span(a,b){if(!isTime(a)||!isTime(b))return 0;const m=timeMin(b)-timeMin(a);return m<0?m+1440:m}
 function overlap(a,b,c,d){if(!isTime(a)||!isTime(b)||!isTime(c)||!isTime(d))return 0;return Math.max(0,Math.min(timeMin(b),timeMin(d))-Math.max(timeMin(a),timeMin(c)))}
 function workMinutes(k,v){
- if(v.status!=='Trabalho'&&v.status!=='Consulta')return 0;
+ if(!isWork(v.status))return 0;
  const pause=v.break!==undefined?v.break:defBreak(k);
  let m=span(v.start,v.end)-pause;
  if(v.status==='Consulta'&&v.consDeduct!==false)m-=overlap(v.start,v.end,v.consStart,v.consEnd);
@@ -476,7 +480,7 @@ function renderYear(y,todayKey){
  let below=0,sun=new Date(y,0,1);while(sun.getDay()!==0)sun=addDays(sun,1);
  while(sun.getFullYear()===y&&keyOf(addDays(sun,6))<todayKey){const w=weekInfo(sun);if(w.absent===0&&w.rest<data.settings.restTarget)below++;sun=addDays(sun,7)}
  const parts=['Repousos no ano: '+tot.Repouso,'Semanas abaixo da meta (já encerradas): '+below,'Horas de plantão: '+fmt(duty)];
- ['Feriado','Férias','Afastamento','Outro'].forEach(s=>{if(tot[s])parts.push(s+': '+tot[s]+' dia(s)')});
+ ['Implantação','Feriado','Férias','Afastamento','Outro'].forEach(s=>{if(tot[s])parts.push(s+': '+tot[s]+' dia(s)')});
  if(tot['Plantão'])parts.push('Somente plantão: '+tot['Plantão']);
  $('yearOther').textContent=parts.join(' · ');
 }
@@ -484,7 +488,7 @@ function renderYear(y,todayKey){
 /* ---------- resumo de hoje ---------- */
 function renderToday(k){
  const el=$('todayCard'),v=getDay(k),st=v.status,dt=new Date(k+'T12:00:00'),info=[];
- if((st==='Trabalho'||st==='Consulta')&&v.start&&v.end)info.push(v.start+'–'+v.end+' (intervalo '+fmt(v.break!==undefined?v.break:defBreak(k))+')');
+ if(isWork(st)&&v.start&&v.end)info.push(v.start+'–'+v.end+' (intervalo '+fmt(v.break!==undefined?v.break:defBreak(k))+')');
  if(st==='Consulta'&&v.consStart&&v.consEnd)info.push('consulta '+v.consStart+'–'+v.consEnd+(v.consDeduct===false?' (sem desconto)':''));
  const band=v.dutyEnabled&&st!=='Plantão';
  if(v.dutyEnabled&&!band)info.push('Sobreaviso '+dutyText(v));
@@ -514,7 +518,7 @@ function render(){
   work+=workMinutes(k,v);duty+=dutyMinutes(v);
   const label=pad(d)+'/'+pad(m+1)+' '+weekdays[new Date(y,m,d).getDay()];
   const info=[stLabel(st)];
-  if((st==='Trabalho'||st==='Consulta')&&v.start&&v.end)info[0]+=' '+v.start+'–'+v.end;
+  if(isWork(st)&&v.start&&v.end)info[0]+=' '+v.start+'–'+v.end;
   if(st==='Consulta'&&v.consStart&&v.consEnd)info.push('consulta '+v.consStart+'–'+v.consEnd+(v.consDeduct===false?' (sem desconto)':''));
   if(v.dutyEnabled)info.push((only?'':'Plantão ')+dutyText(v));
   if(v.note)info.push(v.note);
@@ -526,7 +530,7 @@ function render(){
  $('worked').textContent=totals.Trabalho;$('off').textContent=totals.Folga;$('rest').textContent=totals.Repouso;
  $('restLbl').textContent='Repousos (meta ≈ '+Math.round(data.settings.restTarget*count/7)+')';
  $('duty').textContent=dutyDays;$('hours').textContent=fmt(work);$('dutyHours').textContent=fmt(duty);
- const other=['Feriado','Férias','Afastamento','Atestado','Consulta','Outro'].filter(k=>totals[k]).map(k=>stLabel(k)+': '+totals[k]).concat(totals['Plantão']?['Somente plantão: '+totals['Plantão']]:[]).join(' · ');
+ const other=['Implantação','Feriado','Férias','Afastamento','Atestado','Consulta','Outro'].filter(k=>totals[k]).map(k=>stLabel(k)+': '+totals[k]).concat(totals['Plantão']?['Somente plantão: '+totals['Plantão']]:[]).join(' · ');
  $('otherSummary').textContent=other;
  renderWeeks(y,m,todayKey);renderYear(y,todayKey);renderHolidays(y);renderToday(todayKey);
 }
@@ -535,9 +539,9 @@ function render(){
 function showTimeFields(){
  const st=$('status').value,only=st==='Plantão';
  $('dutyCheck').hidden=only;if(only)$('dutyEnabled').checked=true;
- $('workTimes').hidden=!(st==='Trabalho'||st==='Consulta');
+ $('workTimes').hidden=!isWork(st);
  $('consTimes').hidden=st!=='Consulta';
- $('atestadoHelp').hidden=st!=='Atestado';
+ $('atestadoHelp').hidden=st!=='Atestado';$('implHelp').hidden=st!=='Implantação';
  $('dutyTimes').hidden=!$('dutyEnabled').checked;
  updateDayHours();
 }
@@ -559,7 +563,7 @@ $('status').addEventListener('change',()=>{const st=$('status').value;if(previou
 $('dutyEnabled').addEventListener('change',showTimeFields);
 function updateDayHours(){
  const st=$('status').value,el=$('dayHours');
- if(st!=='Trabalho'&&st!=='Consulta'){el.textContent='';return}
+ if(!isWork(st)){el.textContent='';return}
  const b=$('break').value===''?defBreak(activeDate):Math.max(0,Number($('break').value));
  const ded=$('consDeduct').checked;
  const v={status:st,start:$('start').value,end:$('end').value,break:b,consStart:$('consStart').value,consEnd:$('consEnd').value,consDeduct:ded};
@@ -657,7 +661,7 @@ $('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?
 applyTheme(document.documentElement.dataset.theme||'light');
 
 /* ---------- imagem do mês (sempre em cores claras) ---------- */
-const IMG={Trabalho:['#c6ecd2','#7cc795'],Folga:['#ffdcb5','#eaa25a'],Repouso:['#d3e3ff','#8fb2f0'],'Plantão':['#ffc9c9','#e2605f'],Feriado:['#fff0a0','#e0c94f'],'Férias':['#e4d7ff','#b79cf0'],Afastamento:['#e2e2e2','#b0b0b0'],Atestado:['#ffd3ea','#e58bbd'],Consulta:['#c9f0f5','#62bfcc'],Outro:['#f3e4d7','#bfa288'],Ausente:['#e2e2e2','#b0b0b0']};
+const IMG={Trabalho:['#c6ecd2','#7cc795'],Folga:['#ffdcb5','#eaa25a'],Repouso:['#d3e3ff','#8fb2f0'],'Plantão':['#ffc9c9','#e2605f'],Feriado:['#fff0a0','#e0c94f'],'Férias':['#e4d7ff','#b79cf0'],Afastamento:['#e2e2e2','#b0b0b0'],Atestado:['#ffd3ea','#e58bbd'],Consulta:['#c9f0f5','#62bfcc'],Outro:['#f3e4d7','#bfa288'],'Implantação':['#e1f2a6','#a8c93f'],Ausente:['#e2e2e2','#b0b0b0']};
 function monthImage(){
  const {y,m}=selected(),count=new Date(y,m+1,0).getDate(),first=new Date(y,m,1).getDay(),W=1080,P=40,G=10,cw=(W-2*P-6*G)/7,ch=124;
  const days=[],duties=[];
@@ -704,7 +708,7 @@ $('install').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 
 /* ---------- aba do gerente ---------- */
-const MK='jornada_kf_gerente_v1',MG_ORDER=['Plantão','Atestado','Folga','Férias','Afastamento','Feriado','Trabalho','Repouso','Outro'];
+const MK='jornada_kf_gerente_v1',MG_ORDER=['Plantão','Atestado','Folga','Férias','Afastamento','Implantação','Feriado','Trabalho','Repouso','Outro'];
 let mg={team:{}},mgYM='',mgFilter='all';
 function mgSave(){if(ls(MK,JSON.stringify(mg))===null&&!ls(MK))toast('Não foi possível salvar a equipe neste aparelho')}
 function mgLoad(){try{const x=JSON.parse(ls(MK)||'null');if(x&&x.team&&typeof x.team==='object')mg.team=x.team}catch(e){}}
@@ -712,7 +716,7 @@ $('expMgr').onclick=async()=>{
  const {y,m}=selected(),ym=y+'-'+pad(m+1),days={};
  for(let d=1,n=new Date(y,m+1,0).getDate();d<=n;d++){
   const k=keyDate(y,m,d),v=getDay(k),o={s:v.status==='Consulta'?'Trabalho':v.status};
-  if((o.s==='Trabalho')&&v.start&&v.end)o.h=v.start+'–'+v.end;
+  if((o.s==='Trabalho'||o.s==='Implantação')&&v.start&&v.end)o.h=v.start+'–'+v.end;
   if(v.dutyEnabled){o.p=1;o.t=dutyText(v)}
   days[k]=o;
  }
@@ -736,7 +740,7 @@ $('mgrFile').onchange=async e=>{
  mgSave();mgRender();
  toast((ok.length?ok.length+' escala(s) importada(s)':'Nenhuma escala importada')+(bad?' · '+bad+' arquivo(s) inválido(s)':''));
 };
-const MG_SHORT={'Plantão':'Plant.',Atestado:'Atest.',Afastamento:'Afast.','Férias':'Fér.',Trabalho:'Trab.'};
+const MG_SHORT={'Implantação':'Implant.','Plantão':'Plant.',Atestado:'Atest.',Afastamento:'Afast.','Férias':'Fér.',Trabalho:'Trab.'};
 let mgView='cal',mgDay='';
 function mgGroups(mem,k){const g={};mem.forEach(([id,p])=>{const o=p.months[mgYM]&&p.months[mgYM].days[k];if(!o)return;if(o.p||o.s==='Plantão')(g['Plantão']=g['Plantão']||[]).push(p.name+(o.t?' '+o.t:''));if(o.s!=='Plantão')(g[o.s]=g[o.s]||[]).push(p.name)});return g}
 function mgRow(k,g,todayKey,all){
