@@ -203,7 +203,7 @@ main h2{font-size:18px}
 <div class="modal" id="modal"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dayTitle"><button class="close noprint" id="close">Fechar ✕</button><h2 id="dayTitle">Editar dia</h2>
 <label class="field">Situação do dia<select id="status"><option>Trabalho</option><option>Folga</option><option>Repouso</option><option value="Plantão">Somente plantão</option><option>Feriado</option><option>Férias</option><option>Afastamento</option><option value="Atestado">Atestado</option><option value="Consulta">Consulta médica</option><option>Outro</option></select></label>
 <label class="field check" id="dutyCheck"><input id="dutyEnabled" type="checkbox"> Também estou de plantão (sobreaviso) neste dia</label>
-<div id="workTimes"><div class="row"><label class="field">Entrada<input id="start" type="time"></label><label class="field">Saída<input id="end" type="time"></label><label class="field">Intervalo (min)<input id="break" type="number" min="0" max="720" inputmode="numeric"></label></div><div class="help">Intervalo em branco = automático, conforme as configurações da escala.</div></div>
+<div id="workTimes"><div class="row"><label class="field">Entrada<input id="start" type="time"></label><label class="field">Saída<input id="end" type="time"></label><label class="field">Intervalo (min)<input id="break" type="number" min="0" max="720" inputmode="numeric"></label></div><div class="help" id="dayHours"></div></div>
 <div id="consTimes" hidden><div class="help" style="margin:8px 0">Informe a jornada normal acima e o horário da consulta abaixo. O tempo da consulta é descontado das horas trabalhadas.</div><div class="row"><label class="field">Consulta – início<input id="consStart" type="time"></label><label class="field">Consulta – fim<input id="consEnd" type="time"></label></div></div>
 <div id="atestadoHelp" class="help" hidden style="margin:8px 0">Para atestado de vários dias, use "Repetir até" no fim desta tela.</div>
 <div id="dutyTimes" hidden><div class="help" style="margin:8px 0">Horários de plantão. São somados à parte, nunca nas horas trabalhadas. Deixe em branco o período que não usar.</div><div class="row"><label class="field">Plantão 1 – início<input id="dutyStart1" type="time"></label><label class="field">Plantão 1 – fim<input id="dutyEnd1" type="time"></label></div><div class="row"><label class="field">Plantão 2 – início<input id="dutyStart2" type="time"></label><label class="field">Plantão 2 – fim<input id="dutyEnd2" type="time"></label></div></div>
@@ -323,6 +323,7 @@ $('hPreset').onclick=()=>{let n=0;[{name:'Assunção de Nossa Senhora (Belo Hori
 
 /* ---------- registros do dia ---------- */
 const isSat=k=>new Date(k+'T12:00:00').getDay()===6;
+const defBreak=k=>isSat(k)?data.settings.satBreak:data.settings.breakMin;
 function workDef(k){const s=data.settings;return isSat(k)?{start:s.satStart,end:s.satEnd}:{start:s.start,end:s.end}}
 function dutyDef(k){const s=data.settings,o=new Date(k+'T12:00:00').getDay()===0?s.dutySun:s.duty;return{dutyStart1:o.s1,dutyEnd1:o.e1,dutyStart2:o.s2,dutyEnd2:o.e2}}
 function defaultDay(k){
@@ -358,7 +359,7 @@ function span(a,b){if(!isTime(a)||!isTime(b))return 0;const m=timeMin(b)-timeMin
 function overlap(a,b,c,d){if(!isTime(a)||!isTime(b)||!isTime(c)||!isTime(d))return 0;return Math.max(0,Math.min(timeMin(b),timeMin(d))-Math.max(timeMin(a),timeMin(c)))}
 function workMinutes(k,v){
  if(v.status!=='Trabalho'&&v.status!=='Consulta')return 0;
- const s=data.settings,pause=v.break!==undefined?v.break:(isSat(k)?s.satBreak:s.breakMin);
+ const pause=v.break!==undefined?v.break:defBreak(k);
  let m=span(v.start,v.end)-pause;
  if(v.status==='Consulta')m-=overlap(v.start,v.end,v.consStart,v.consEnd);
  return Math.max(0,m);
@@ -445,7 +446,7 @@ function renderYear(y,todayKey){
 /* ---------- resumo de hoje ---------- */
 function renderToday(k){
  const el=$('todayCard'),v=getDay(k),st=v.status,dt=new Date(k+'T12:00:00'),info=[];
- if((st==='Trabalho'||st==='Consulta')&&v.start&&v.end)info.push(v.start+'–'+v.end);
+ if((st==='Trabalho'||st==='Consulta')&&v.start&&v.end)info.push(v.start+'–'+v.end+' (intervalo '+fmt(v.break!==undefined?v.break:defBreak(k))+')');
  if(st==='Consulta'&&v.consStart&&v.consEnd)info.push('consulta '+v.consStart+'–'+v.consEnd);
  if(v.dutyEnabled)info.push('Sobreaviso '+dutyText(v));
  if(v.note)info.push(v.note);
@@ -499,13 +500,14 @@ function showTimeFields(){
  $('consTimes').hidden=st!=='Consulta';
  $('atestadoHelp').hidden=st!=='Atestado';
  $('dutyTimes').hidden=!$('dutyEnabled').checked;
+ updateDayHours();
 }
 function openDay(k){
  activeDate=k;const v=getDay(k),w=workDef(k),dd=dutyDef(k),[y,m,d]=k.split('-');
  $('dayTitle').textContent=weekdays[new Date(k+'T12:00:00').getDay()]+', '+d+'/'+m+'/'+y;
  $('status').value=v.status;
  $('start').value=v.start||w.start;$('end').value=v.end||w.end;
- $('break').value=v.break===undefined?'':v.break;
+ $('break').value=v.break===undefined?defBreak(k):v.break;
  $('consStart').value=v.consStart||'';$('consEnd').value=v.consEnd||'';
  $('dutyEnabled').checked=v.dutyEnabled;
  DUTY_KEYS.forEach(f=>$(f).value=v.dutyEnabled?v[f]:dd[f]);
@@ -516,10 +518,19 @@ function close(){$('modal').classList.remove('open')}
 $('status').addEventListener('focus',()=>previousStatus=$('status').value);
 $('status').addEventListener('change',()=>{const st=$('status').value;if(previousStatus==='Plantão'&&st!=='Plantão')$('dutyEnabled').checked=false;previousStatus=st;showTimeFields()});
 $('dutyEnabled').addEventListener('change',showTimeFields);
+function updateDayHours(){
+ const st=$('status').value,el=$('dayHours');
+ if(st!=='Trabalho'&&st!=='Consulta'){el.textContent='';return}
+ const b=$('break').value===''?defBreak(activeDate):Math.max(0,Number($('break').value));
+ const v={status:st,start:$('start').value,end:$('end').value,break:b,consStart:$('consStart').value,consEnd:$('consEnd').value};
+ const cons=st==='Consulta'?overlap(v.start,v.end,v.consStart,v.consEnd):0;
+ el.textContent='Horas contadas: '+fmt(workMinutes(activeDate,v))+' (jornada '+fmt(span(v.start,v.end))+' − intervalo '+fmt(b)+(cons?' − consulta '+fmt(cons):'')+'). Intervalo padrão deste dia: '+fmt(defBreak(activeDate))+'.';
+}
+['start','end','break','consStart','consEnd'].forEach(i=>$(i).addEventListener('input',updateDayHours));
 function rangeKeys(from,to){const out=[],d=new Date(from+'T12:00:00');let k=from;while(k<=to&&out.length<367){out.push(k);d.setDate(d.getDate()+1);k=keyOf(d)}return out}
 $('saveDay').onclick=()=>{
  const v={status:$('status').value,start:$('start').value,end:$('end').value,dutyEnabled:$('dutyEnabled').checked,note:$('note').value.trim(),consStart:$('consStart').value,consEnd:$('consEnd').value};
- if($('break').value!=='')v.break=Math.max(0,Number($('break').value));
+ if($('break').value!==''){const n=Math.max(0,Number($('break').value));if(n!==defBreak(activeDate))v.break=n}
  DUTY_KEYS.forEach(f=>v[f]=$(f).value);
  const until=$('until').value;
  if(until&&until<activeDate){toast('A data final é anterior ao dia escolhido');return}
