@@ -163,6 +163,11 @@ main h2{font-size:18px}
 .cc{display:block;background:var(--c);border:1px solid var(--b);border-radius:4px;padding:0 3px;font-size:10px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .cc[data-p]{border-bottom:3px solid #e2605f}
 @media(min-width:650px){.mcell{min-height:96px}.cc{font-size:12px;padding:1px 5px}}
+.mcell.low{border-color:#e2605f;border-style:dashed}
+.mt{border-collapse:separate;border-spacing:2px;font-size:11px}.mt th{font-weight:700;color:var(--muted);font-size:10px;padding:2px;line-height:1.2}
+.mt td{min-width:26px;height:26px;text-align:center;border-radius:5px;background:var(--c);border:1px solid var(--b);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.mt .nm{position:sticky;left:0;z-index:1;background:var(--card);border:0;text-align:left;white-space:nowrap;padding:2px 8px 2px 2px;font-weight:600;font-size:12px;min-width:70px}
+.mt td[data-p]{border-bottom:3px solid #e2605f}.mt td.dim{opacity:.2}
 </style></head>
 <body><main>
 <section class="card warn noprint" id="warn" hidden role="alert"><p id="warnText"></p><button class="subtle" id="warnClose">Entendi</button></section>
@@ -170,6 +175,7 @@ main h2{font-size:18px}
 <div class="top"><div><div class="brand">CONTROLE PESSOAL · FDC SISTEMAS</div><h1>Controle Jornada KF</h1><div class="who" id="who"></div></div><div class="topbtns noprint"><button class="subtle" id="theme" aria-label="Alternar tema claro e escuro"></button><button class="subtle" id="editName" aria-label="Editar nome" title="Editar nome">✏️</button></div></div>
 
 <nav class="tabs noprint" id="tabs" role="tablist"><button class="on" data-tab="mine" role="tab">Minha escala</button><button data-tab="mgr" role="tab">Gerente</button></nav>
+<details class="card fold noprint profile" id="profileCard"><summary>Nome e perfil</summary><div class="foldbody"><div class="row"><div class="field">Nome<div style="display:flex;gap:8px"><input id="employee" value="Kauê" maxlength="60" autocomplete="name" enterkeyhint="done" aria-label="Nome do funcionário"><button class="primary" id="saveName" style="flex:0 0 auto">Gravar nome</button></div></div><label class="field">Perfil<select id="role"><option value="func">Funcionário</option><option value="ger">Gerente</option><option value="both">Os dois</option></select></label><label class="field" id="monthField">Mês de referência<input id="month" type="month"></label></div><div class="help" style="margin-top:7px">Este controle é individual. O nome e os registros são salvos automaticamente neste aparelho. <b id="saved" style="color:var(--green)"></b></div><div class="help" style="margin-top:6px">Perfil: "Funcionário" mostra só a sua escala; "Gerente" mostra só a equipe; "Os dois" mostra as duas abas.</div></div></details>
 <div id="viewMine">
 <section class="card tc noprint" id="todayCard" hidden></section>
 
@@ -188,9 +194,9 @@ main h2{font-size:18px}
 <details class="card fold" id="yearCard" open><summary id="yearTitle">Resumo anual</summary><div class="foldbody"><div class="help" style="margin-bottom:8px">Dias de cada tipo e horas por mês. Meses futuros entram como previstos pela escala padrão.</div><div class="ylegend"><span><i style="background:var(--mc)"></i>Mês fechado ✓</span><span><i style="background:var(--mo)"></i>Mês em andamento ●</span><span><i></i>Mês ainda previsto</span></div><div class="tblwrap"><table class="ann" id="yearTable"></table></div><div class="help" id="yearOther" style="margin-top:9px"></div></div></details>
 
 <section class="card noprint"><h2 style="margin:0 0 10px">Ações</h2><div class="actions"><button class="primary" id="expMgr">Exportar para o gerente</button><button class="subtle" id="shareImg">Compartilhar imagem</button><button class="subtle" id="saveImg">Salvar imagem</button><button class="subtle" id="print">Imprimir / Salvar PDF</button><button class="subtle" id="csv">Exportar mês (CSV)</button><button class="subtle" id="backup">Fazer backup</button><button class="subtle" id="shareBackup">Enviar backup</button><button class="subtle" id="restore">Restaurar backup</button></div><input type="file" id="backupFile" accept="application/json,.json" hidden><label class="field check" style="margin-top:12px"><input id="hideHealth" type="checkbox"> Esconder dados de saúde na imagem (atestado vira "Ausente" e consulta vira "Trabalho")</label>
-<div class="help" style="margin-top:6px">"Exportar para o gerente" gera um arquivo com o mês mostrado no calendário (dias, plantões e atestados). Consultas médicas vão como Trabalho e as observações não são enviadas.</div><div class="help" style="margin-top:6px">A imagem mostra o calendário, o resumo e os horários de plantão do mês escolhido. As observações não entram.</div><div class="help" style="margin-top:6px">Faça um backup antes de trocar de aparelho ou limpar os dados do navegador. O backup inclui também as configurações e os feriados.</div><div class="help" id="backupInfo" style="margin-top:4px"></div></section>
+<div class="help" style="margin-top:6px">"Exportar para o gerente" gera um arquivo com o mês mostrado no calendário (dias, plantões e atestados). Consultas médicas vão como Trabalho. As observações não são enviadas, exceto as dos dias de Implantação.</div><label class="field check" style="margin-top:6px"><input id="expNote" type="checkbox" checked> Enviar a observação dos dias de Implantação (ex.: cliente ou local)</label><div class="help" style="margin-top:6px">A imagem mostra o calendário, o resumo e os horários de plantão do mês escolhido. As observações não entram.</div><div class="help" style="margin-top:6px">Faça um backup antes de trocar de aparelho ou limpar os dados do navegador. O backup inclui também as configurações e os feriados.</div><div class="help" id="backupInfo" style="margin-top:4px"></div></section>
 
-<details class="card fold noprint profile" id="profileCard"><summary>Funcionário e mês de referência</summary><div class="foldbody"><div class="row"><div class="field">Funcionário<div style="display:flex;gap:8px"><input id="employee" value="Kauê" maxlength="60" autocomplete="name" enterkeyhint="done" aria-label="Nome do funcionário"><button class="primary" id="saveName" style="flex:0 0 auto">Gravar nome</button></div></div><label class="field">Mês de referência<input id="month" type="month"></label></div><div class="help" style="margin-top:7px">Este controle é individual. O nome e os registros são salvos automaticamente neste aparelho. <b id="saved" style="color:var(--green)"></b></div></div></details>
+
 
 <details class="card fold noprint" id="settingsCard"><summary>Configurações da escala <span class="badge" id="setDirty" hidden>não gravado</span></summary><div class="foldbody"><div class="help">Definem como cada dia começa. Dias que você já editou não mudam; os demais seguem a nova configuração. Depois de mexer, toque em "Gravar configurações".</div>
 <div class="sub">Repouso</div>
@@ -227,13 +233,18 @@ main h2{font-size:18px}
 <section class="card noprint"><h2 style="margin:0 0 6px">Equipe</h2>
 <div class="help" style="margin-bottom:8px">Cada funcionário exporta a escala do mês na aba "Minha escala" (Ações › Exportar para o gerente) e envia o arquivo. Aqui você importa todos de uma vez. Importar de novo o mesmo funcionário e mês atualiza a escala.</div>
 <div id="mMembers"></div>
-<div class="actions" style="margin-top:10px"><button class="primary" id="mgrImport">Importar escalas</button></div>
+<div class="sub">Cobertura mínima por dia</div><div class="grid2"><label class="field">Pessoas trabalhando<input id="mMinW" type="number" min="0" max="99" inputmode="numeric"></label><label class="field">Pessoas de plantão<input id="mMinD" type="number" min="0" max="99" inputmode="numeric"></label></div>
+<div class="help">0 = sem alerta. Dias abaixo do mínimo ganham ⚠. O mínimo de trabalho só vale em dias em que alguém trabalha.</div>
+<div class="actions" style="margin-top:10px"><button class="primary" id="mgrImport">Importar escalas</button><button class="subtle" id="mBackup">Backup da equipe</button><button class="subtle" id="mRestore">Restaurar backup</button></div>
 <input type="file" id="mgrFile" accept=".json,application/json" multiple hidden></section>
 <section class="card"><div class="monthbar"><button class="noprint" id="mPrev" aria-label="Mês anterior">‹</button><div class="monthname" id="mTitle"></div><button class="noprint" id="mNext" aria-label="Próximo mês">›</button></div>
-<div class="tabs noprint" id="mViews" style="margin-top:10px"><button data-v="cal" class="on">Calendário</button><button data-v="list">Lista</button></div>
+<div class="tabs noprint" id="mViews" style="margin-top:10px"><button data-v="cal" class="on">Calendário</button><button data-v="list">Lista</button><button data-v="tab">Tabela</button></div>
 <label class="field noprint" style="margin-top:10px">Mostrar<select id="mFilter"><option value="all">Tudo</option><option value="Plantão">Só plantão</option><option value="Folga">Só folgas</option><option value="Atestado">Só atestados</option><option value="Férias">Só férias</option><option value="Implantação">Só implantação</option><option value="Trabalho">Só quem trabalha</option><option value="Repouso">Só repouso</option></select></label>
+<div class="bad" id="mLow" style="margin-top:8px"></div>
 <div id="mCalWrap" style="margin-top:10px"><div class="calendar" id="mCal"></div><div class="help" style="margin-top:8px">Os números mostram quantas pessoas estão em cada situação no dia (quem está de plantão e também trabalha conta nas duas). Toque no dia para ver os nomes.</div><div id="mDetail"></div></div>
-<div id="mDays" style="margin-top:8px"></div></section>
+<div id="mTabWrap" style="margin-top:10px" hidden><div class="tblwrap" id="mTab"></div><div class="help" style="margin-top:8px">T trabalho · I implantação · F folga · R repouso · P plantão · At atestado · Fé férias · Af afastamento · Fe feriado. Faixa vermelha = também de plantão.</div></div>
+<div id="mDays" style="margin-top:8px"></div>
+<div class="actions noprint" style="margin-top:12px"><button class="subtle" id="mCsv">Exportar CSV</button><button class="subtle" id="mPrint">Imprimir / PDF</button></div></section>
 </div>
 <div class="toast noprint" id="toast" role="status" aria-live="polite"></div>
 <div class="undo noprint" id="undoBar" hidden role="status"><span id="undoText"></span><button id="undoBtn">Desfazer</button></div>
@@ -618,7 +629,7 @@ $('csv').onclick=()=>{
  download('jornada-'+y+'-'+pad(m+1)+'.csv','\ufeff'+rows.map(r=>r.map(safe).join(';')).join('\r\n'),'text/csv;charset=utf-8');
 };
 function backupFile(){
- const json=JSON.stringify({employee:data.employee,days:data.days,settings:data.settings,holidays:data.holidays,version:3},null,2);
+ const json=JSON.stringify({employee:data.employee,days:data.days,settings:data.settings,holidays:data.holidays,team:mg.team,cfg:mg.cfg,version:3},null,2);
  const nm=data.employee.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/gi,'_');
  return new File([json],'backup-jornada-'+nm+'-'+keyOf(new Date())+'.json',{type:'application/json'});
 }
@@ -630,7 +641,7 @@ $('shareBackup').onclick=async()=>{
  download(f.name,f,'application/json');backupDone();toast('Backup salvo. Envie o arquivo pelo WhatsApp ou e-mail.');
 };
 function checkBackupReminder(){
- if(!Object.keys(data.days).length)return;
+ if(!Object.keys(data.days).length&&!Object.keys(mg.team).length)return;
  const t=+ls(BK_KEY)||0,snooze=+ls('jornada_kf_bk_snooze')||0,now=Date.now(),days=t?Math.floor((now-t)/864e5):0;
  if((t&&days<15)||now<snooze)return;
  $('bkText').textContent=t?'Faz '+days+' dias do seu \u00faltimo backup. Fa\u00e7a outro para n\u00e3o perder seus registros se trocar de celular ou limpar o navegador.':'Voc\u00ea ainda n\u00e3o fez backup. Fa\u00e7a um agora para n\u00e3o perder seus registros se trocar de celular ou limpar o navegador.';
@@ -650,7 +661,9 @@ $('backupFile').onchange=async e=>{
   data.employee=String(x.employee||data.employee);
   if(x.settings)data.settings=cleanSettings(x.settings);
   if(x.holidays)data.holidays=cleanHolidays(x.holidays);
-  normalizeAll(x.days);save();populateSettings();render();offerUndo('Backup restaurado',prev);
+  normalizeAll(x.days);save();populateSettings();render();
+  if(x.team){mg.team=mgSan(x.team);if(x.cfg)mg.cfg=mgCfg(x.cfg);mgSave();$('mMinW').value=mg.cfg.minW;$('mMinD').value=mg.cfg.minD;mgRender()}
+  offerUndo('Backup restaurado',prev);
  }catch(err){alert('Arquivo de backup inválido.')}
 };
 function updateBackupInfo(){const t=ls(BK_KEY),el=$('backupInfo');if(!t){el.textContent='Você ainda não fez backup neste aparelho.';return}const d=new Date(+t),days=Math.floor((Date.now()-d)/864e5);el.textContent='Último backup: '+d.toLocaleDateString('pt-BR')+(days>=30?' — já faz mais de 30 dias, vale fazer outro.':'.')}
@@ -709,15 +722,18 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
 
 /* ---------- aba do gerente ---------- */
 const MK='jornada_kf_gerente_v1',MG_ORDER=['Plantão','Atestado','Folga','Férias','Afastamento','Implantação','Feriado','Trabalho','Repouso','Outro'];
-let mg={team:{}},mgYM='',mgFilter='all';
+let mg={team:{},cfg:{minW:0,minD:0}},mgYM='',mgFilter='all';
+const mgCfg=c=>{const f=v=>Math.max(0,Math.min(99,Math.round(+v||0)));return{minW:f(c&&c.minW),minD:f(c&&c.minD)}};
+function mgSan(t){const o={};Object.entries(t&&typeof t==='object'?t:{}).forEach(([id,p])=>{if(p&&typeof p.name==='string'&&p.months&&typeof p.months==='object'){o[id]={name:p.name.slice(0,60),months:{}};Object.entries(p.months).forEach(([ym,r])=>{if(/^\d{4}-\d\d$/.test(ym)&&r&&r.days&&typeof r.days==='object')o[id].months[ym]={at:+r.at||0,days:r.days}})}});return o}
 function mgSave(){if(ls(MK,JSON.stringify(mg))===null&&!ls(MK))toast('Não foi possível salvar a equipe neste aparelho')}
-function mgLoad(){try{const x=JSON.parse(ls(MK)||'null');if(x&&x.team&&typeof x.team==='object')mg.team=x.team}catch(e){}}
+function mgLoad(){try{const x=JSON.parse(ls(MK)||'null');if(x){mg.team=mgSan(x.team);mg.cfg=mgCfg(x.cfg)}}catch(e){}}
 $('expMgr').onclick=async()=>{
  const {y,m}=selected(),ym=y+'-'+pad(m+1),days={};
  for(let d=1,n=new Date(y,m+1,0).getDate();d<=n;d++){
   const k=keyDate(y,m,d),v=getDay(k),o={s:v.status==='Consulta'?'Trabalho':v.status};
   if((o.s==='Trabalho'||o.s==='Implantação')&&v.start&&v.end)o.h=v.start+'–'+v.end;
   if(v.dutyEnabled){o.p=1;o.t=dutyText(v)}
+  if(v.status==='Implantação'&&v.note&&$('expNote').checked)o.n=v.note.slice(0,80);
   days[k]=o;
  }
  const nm=data.employee.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/gi,'_');
@@ -733,7 +749,7 @@ $('mgrFile').onchange=async e=>{
   if(!x||x.app!=='jornada-kf-escala'||!/^\d{4}-\d\d$/.test(x.month)||!x.days||typeof x.days!=='object')throw 0;
   const name=String(x.employee||'').trim().slice(0,60);if(!name)throw 0;
   const id=name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' '),days={};
-  Object.keys(x.days).forEach(k=>{if(k.slice(0,7)!==x.month||!/^\d{4}-\d\d-\d\d$/.test(k))return;const o=x.days[k]||{},r={s:STATUSES.includes(o.s)?o.s:'Outro'};if(o.p)r.p=1;if(typeof o.t==='string')r.t=o.t.slice(0,40);if(typeof o.h==='string')r.h=o.h.slice(0,20);days[k]=r});
+  Object.keys(x.days).forEach(k=>{if(k.slice(0,7)!==x.month||!/^\d{4}-\d\d-\d\d$/.test(k))return;const o=x.days[k]||{},r={s:STATUSES.includes(o.s)?o.s:'Outro'};if(o.p)r.p=1;if(typeof o.t==='string')r.t=o.t.slice(0,40);if(typeof o.h==='string')r.h=o.h.slice(0,20);if(typeof o.n==='string')r.n=o.n.slice(0,80);days[k]=r});
   const p=mg.team[id]||(mg.team[id]={name,months:{}});p.name=name;p.months[x.month]={at:+x.exportedAt||Date.now(),days};
   ok.push(name);mgYM=x.month;
  }catch(err){bad++}}
@@ -742,33 +758,60 @@ $('mgrFile').onchange=async e=>{
 };
 const MG_SHORT={Repouso:'Rep.',Feriado:'Fer.',Outro:'Out.','Implantação':'Implant.','Plantão':'Plant.',Atestado:'Atest.',Afastamento:'Afast.','Férias':'Fér.',Trabalho:'Trab.'};
 let mgView='cal',mgDay='';
-function mgGroups(mem,k){const g={};mem.forEach(([id,p])=>{const o=p.months[mgYM]&&p.months[mgYM].days[k];if(!o)return;if(o.p||o.s==='Plantão')(g['Plantão']=g['Plantão']||[]).push(p.name+(o.t?' '+o.t:''));if(o.s!=='Plantão')(g[o.s]=g[o.s]||[]).push(p.name)});return g}
+const MG_LET={Trabalho:'T','Implantação':'I',Folga:'F',Repouso:'R','Plantão':'P',Feriado:'Fe','Férias':'Fé',Afastamento:'Af',Atestado:'At',Outro:'O'};
+const mgMem=()=>Object.entries(mg.team).sort((a,b)=>a[1].name.localeCompare(b[1].name,'pt-BR'));
+const mgOf=(p,k)=>p.months[mgYM]&&p.months[mgYM].days[k];
+function mgGroups(mem,k){const g={};mem.forEach(([id,p])=>{const o=mgOf(p,k);if(!o)return;
+ if(o.p||o.s==='Plantão')(g['Plantão']=g['Plantão']||[]).push(p.name+(o.t?' '+o.t:''));
+ if(o.s!=='Plantão')(g[o.s]=g[o.s]||[]).push(p.name+(o.s==='Implantação'&&o.n?' ('+o.n+')':''))});return g}
+function mgLow(g){const r=[];if(!Object.keys(g).length)return r;const w=(g['Trabalho']||[]).length+(g['Implantação']||[]).length,d=(g['Plantão']||[]).length;
+ if(mg.cfg.minW&&w>0&&w<mg.cfg.minW)r.push('trabalho '+w+'/'+mg.cfg.minW);if(mg.cfg.minD&&d<mg.cfg.minD)r.push('plantão '+d+'/'+mg.cfg.minD);return r}
 function mgRow(k,g,todayKey,all){
  const gs=MG_ORDER.filter(s=>g[s]&&(all||mgFilter==='all'||mgFilter===s));if(!gs.length)return '';
- const [y,mo,d]=k.split('-').map(Number);
- return '<div class="mday'+(k===todayKey?' today':'')+'"><b>'+pad(d)+'/'+pad(mo)+' '+weekdays[new Date(y,mo-1,d).getDay()]+'</b><div class="mgs">'+gs.map(s=>'<span class="mg" data-status="'+s+'"><b>'+escapeHtml(stLabel(s))+':</b> '+g[s].map(escapeHtml).join(', ')+'</span>').join('')+'</div></div>';
+ const [y,mo,d]=k.split('-').map(Number),lo=mgLow(g);
+ return '<div class="mday'+(k===todayKey?' today':'')+'"><b>'+pad(d)+'/'+pad(mo)+' '+weekdays[new Date(y,mo-1,d).getDay()]+'</b><div class="mgs">'+gs.map(s=>'<span class="mg" data-status="'+s+'"><b>'+escapeHtml(stLabel(s))+':</b> '+g[s].map(escapeHtml).join(', ')+'</span>').join('')+(lo.length?'<span class="bad">⚠ abaixo do mínimo: '+lo.join(', ')+'</span>':'')+'</div></div>';
 }
 function mgRender(){
- const [y,mo]=mgYM.split('-').map(Number),m=mo-1,mem=Object.entries(mg.team).sort((a,b)=>a[1].name.localeCompare(b[1].name,'pt-BR'));
+ const [y,mo]=mgYM.split('-').map(Number),m=mo-1,mem=mgMem(),todayKey=keyOf(new Date()),curYM=todayKey.slice(0,7),n=new Date(y,m+1,0).getDate();
  $('mTitle').textContent=months[m][0].toUpperCase()+months[m].slice(1)+' de '+y;
- $('mMembers').innerHTML=mem.length?mem.map(([id,p])=>{const r=p.months[mgYM];return '<div class="hrow"><span><b>'+escapeHtml(p.name)+'</b> · '+(r?'<span class="ok">recebida em '+new Date(r.at).toLocaleDateString('pt-BR')+'</span>':'<span class="bad">sem escala deste mês</span>')+'</span><button class="danger" data-rm="'+escapeHtml(id)+'">Remover</button></div>'}).join(''):'<div class="help">Nenhum funcionário ainda. Toque em "Importar escalas" e escolha os arquivos recebidos.</div>';
+ $('mMembers').innerHTML=mem.length?mem.map(([id,p])=>{const r=p.months[mgYM],age=r?Math.floor((Date.now()-r.at)/864e5):0,old=r&&mgYM>=curYM&&age>=7;return '<div class="hrow"><span><b>'+escapeHtml(p.name)+'</b> · '+(r?'<span class="'+(old?'bad':'ok')+'">recebida em '+new Date(r.at).toLocaleDateString('pt-BR')+(old?' · há '+age+' dias, pode estar desatualizada':'')+'</span>':'<span class="bad">sem escala deste mês</span>')+'</span><button class="danger" data-rm="'+escapeHtml(id)+'">Remover</button></div>'}).join(''):'<div class="help">Nenhum funcionário ainda. Toque em "Importar escalas" e escolha os arquivos recebidos.</div>';
  document.querySelectorAll('#mViews button').forEach(b=>{const on=b.dataset.v===mgView;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
- $('mCalWrap').hidden=mgView!=='cal';$('mDays').hidden=mgView!=='list';
- const todayKey=keyOf(new Date()),n=new Date(y,m+1,0).getDate();
+ $('mCalWrap').hidden=mgView!=='cal';$('mDays').hidden=mgView!=='list';$('mTabWrap').hidden=mgView!=='tab';
  if(mgDay.slice(0,7)!==mgYM)mgDay=todayKey.slice(0,7)===mgYM?todayKey:'';
- let list='',cal=weekdays.map(x=>'<div class="weekday">'+x+'</div>').join('')+'<div class="day empty"></div>'.repeat(new Date(y,m,1).getDay());
+ let list='',low=0,cal=weekdays.map(x=>'<div class="weekday">'+x+'</div>').join('')+'<div class="day empty"></div>'.repeat(new Date(y,m,1).getDay());
  for(let d=1;d<=n;d++){
-  const k=keyDate(y,m,d);
-  if(mgView==='list')list+=mgRow(k,mgGroups(mem,k),todayKey);
-  else{
-   const g=mgGroups(mem,k),chips=MG_ORDER.filter(x=>g[x]&&(mgFilter==='all'||mgFilter===x)).map(x=>'<span class="cc" data-status="'+x+'"><b>'+g[x].length+'</b> '+(MG_SHORT[x]||x)+'</span>').join('');
-   cal+='<button class="mcell'+(k===todayKey?' today':'')+(k===mgDay?' sel':'')+'" data-k="'+k+'"><span class="n">'+d+'</span>'+chips+'</button>';
+  const k=keyDate(y,m,d),g=mgGroups(mem,k),lo=mgLow(g);if(lo.length)low++;
+  if(mgView==='list')list+=mgRow(k,g,todayKey);
+  else if(mgView==='cal'){
+   const chips=MG_ORDER.filter(x=>g[x]&&(mgFilter==='all'||mgFilter===x)).map(x=>'<span class="cc" data-status="'+x+'"><b>'+g[x].length+'</b> '+(MG_SHORT[x]||x)+'</span>').join('');
+   cal+='<button class="mcell'+(k===todayKey?' today':'')+(k===mgDay?' sel':'')+(lo.length?' low':'')+'" data-k="'+k+'"><span class="n">'+d+(lo.length?' ⚠':'')+'</span>'+chips+'</button>';
   }
  }
+ $('mLow').textContent=low?'⚠ '+low+' dia(s) abaixo da cobertura mínima':'';
  $('mCal').innerHTML=cal;
  $('mDetail').innerHTML=mgDay?'<div class="sub">Dia selecionado</div>'+(mgRow(mgDay,mgGroups(mem,mgDay),todayKey,true)||'<div class="help">Sem informações neste dia.</div>'):'';
  $('mDays').innerHTML=list||'<div class="help">'+(mem.length?'Nada para mostrar neste mês com esse filtro.':'')+'</div>';
+ if(mgView==='tab'){
+  let th='<th class="nm"></th>',body='';
+  for(let d=1;d<=n;d++)th+='<th>'+d+'<br>'+weekdays[new Date(y,m,d).getDay()][0]+'</th>';
+  mem.forEach(([id,p])=>{let tr='<td class="nm">'+escapeHtml(p.name)+'</td>';
+   for(let d=1;d<=n;d++){const o=mgOf(p,keyDate(y,m,d));if(!o){tr+='<td></td>';continue}
+    const pl=o.p||o.s==='Plantão',ok=mgFilter==='all'||(mgFilter==='Plantão'?pl:o.s===mgFilter);
+    tr+='<td data-status="'+escapeHtml(o.s)+'"'+(pl&&o.s!=='Plantão'?' data-p="1"':'')+(ok?'':' class="dim"')+' title="'+escapeHtml(stLabel(o.s)+(o.t?' · plantão '+o.t:'')+(o.n?' · '+o.n:''))+'">'+(MG_LET[o.s]||'?')+'</td>'}
+   body+='<tr>'+tr+'</tr>'});
+  $('mTab').innerHTML=mem.length?'<table class="mt"><thead><tr>'+th+'</tr></thead><tbody>'+body+'</tbody></table>':'';
+ }
 }
+['mMinW','mMinD'].forEach(i=>$(i).addEventListener('input',()=>{mg.cfg=mgCfg({minW:$('mMinW').value,minD:$('mMinD').value});mgSave();mgRender()}));
+$('mBackup').onclick=()=>$('shareBackup').click();
+$('mRestore').onclick=()=>$('restore').click();
+$('mPrint').onclick=()=>window.print();
+$('mCsv').onclick=()=>{
+ const [y,mo]=mgYM.split('-').map(Number),mem=mgMem(),q=x=>{const t=String(x);return '"'+(/^[=+\-@]/.test(t)?"'"+t:t).replace(/"/g,'""')+'"'};
+ const rows=[['Data','Funcionário','Situação','Horário de trabalho','De plantão?','Horário de plantão','Observação']];
+ for(let d=1,n=new Date(y,mo,0).getDate();d<=n;d++){const k=keyDate(y,mo-1,d);mem.forEach(([id,p])=>{const o=mgOf(p,k);if(o)rows.push([pad(d)+'/'+pad(mo)+'/'+y,p.name,stLabel(o.s),o.h||'',(o.p||o.s==='Plantão')?'Sim':'Não',o.t||'',o.n||''])})}
+ download('equipe-'+mgYM+'.csv','\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv;charset=utf-8');
+};
 $('mCal').addEventListener('click',e=>{const c=e.target.closest('[data-k]');if(c){mgDay=c.dataset.k;mgRender()}});
 document.querySelectorAll('#mViews button').forEach(b=>b.onclick=()=>{mgView=b.dataset.v;ls('jornada_kf_mview',mgView);mgRender()});
 $('mPrev').onclick=()=>{const [y,mo]=mgYM.split('-').map(Number),d=new Date(y,mo-2,1);mgYM=d.getFullYear()+'-'+pad(d.getMonth()+1);mgRender()};
@@ -777,11 +820,15 @@ $('mFilter').onchange=()=>{mgFilter=$('mFilter').value;mgRender()};
 $('mMembers').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const p=mg.team[b.dataset.rm];if(!p||!confirm('Remover '+p.name+' e todas as escalas importadas dele?'))return;delete mg.team[b.dataset.rm];mgSave();mgRender()});
 function showTab(t){$('viewMine').hidden=t!=='mine';$('viewMgr').hidden=t!=='mgr';document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.tab===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});ls('jornada_kf_tab',t);if(t==='mgr')mgRender()}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-function initMgr(){mgLoad();mgView=ls('jornada_kf_mview')==='list'?'list':'cal';const n=new Date();mgYM=n.getFullYear()+'-'+pad(n.getMonth()+1);showTab(ls('jornada_kf_tab')==='mgr'?'mgr':'mine')}
+const ROLE_KEY='jornada_kf_perfil';
+function getRole(){const r=ls(ROLE_KEY);return r==='func'||r==='ger'?r:'both'}
+function applyRole(){const r=getRole();$('role').value=r;$('tabs').hidden=r!=='both';$('monthField').hidden=r==='ger';showTab(r==='func'?'mine':r==='ger'?'mgr':(ls('jornada_kf_tab')==='mgr'?'mgr':'mine'))}
+$('role').onchange=()=>{ls(ROLE_KEY,$('role').value);applyRole();toast('Perfil: '+$('role').options[$('role').selectedIndex].text)};
+function initMgr(){mgLoad();mgView=['list','tab'].includes(ls('jornada_kf_mview'))?ls('jornada_kf_mview'):'cal';$('mMinW').value=mg.cfg.minW;$('mMinD').value=mg.cfg.minD;const n=new Date();mgYM=n.getFullYear()+'-'+pad(n.getMonth()+1);applyRole()}
 
 /* ---------- início ---------- */
 document.querySelectorAll('details.fold[id]').forEach(el=>{const s=ls('jornada_kf_fold_'+el.id);if(s==='1')el.open=true;else if(s==='0')el.open=false;el.addEventListener('toggle',()=>ls('jornada_kf_fold_'+el.id,el.open?'1':'0'))});
-load();setMonthNow();populateSettings();$('employee').value=data.employee;render();updateBackupInfo();updateInstall();checkBackupReminder();initMgr();
+load();setMonthNow();populateSettings();$('employee').value=data.employee;render();updateBackupInfo();updateInstall();initMgr();checkBackupReminder();
 if(location.protocol==='file:')showWarn('Você abriu o arquivo direto do aparelho. Em alguns navegadores os dados podem não ser guardados nesse modo e o modo offline/instalável não funciona. Depois de gravar o nome, feche e reabra para conferir, e faça backups com frequência.');
 })();
 </script>
