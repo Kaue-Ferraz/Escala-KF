@@ -175,7 +175,7 @@ main h2{font-size:18px}
 <div class="top"><div><div class="brand">CONTROLE PESSOAL · FDC SISTEMAS</div><h1>Controle Jornada KF</h1><div class="who" id="who"></div></div><div class="topbtns noprint"><button class="subtle" id="theme" aria-label="Alternar tema claro e escuro"></button><button class="subtle" id="editName" aria-label="Editar nome" title="Editar nome">✏️</button></div></div>
 
 <nav class="tabs noprint" id="tabs" role="tablist"><button class="on" data-tab="mine" role="tab">Minha escala</button><button data-tab="mgr" role="tab">Gerente</button></nav>
-<details class="card fold noprint profile" id="profileCard"><summary>Nome e perfil</summary><div class="foldbody"><div class="row"><div class="field">Nome<div style="display:flex;gap:8px"><input id="employee" value="Kauê" maxlength="60" autocomplete="name" enterkeyhint="done" aria-label="Nome do funcionário"><button class="primary" id="saveName" style="flex:0 0 auto">Gravar nome</button></div></div><label class="field">Perfil<select id="role"><option value="func">Funcionário</option><option value="ger">Gerente</option><option value="both">Os dois</option></select></label><label class="field" id="monthField">Mês de referência<input id="month" type="month"></label></div><div class="help" style="margin-top:7px">Este controle é individual. O nome e os registros são salvos automaticamente neste aparelho. <b id="saved" style="color:var(--green)"></b></div><div class="help" style="margin-top:6px">Perfil: "Funcionário" mostra só a sua escala; "Gerente" mostra só a equipe; "Os dois" mostra as duas abas.</div></div></details>
+<details class="card fold noprint profile" id="profileCard" hidden open><summary>Nome e perfil</summary><div class="foldbody"><div class="row"><div class="field">Nome<div style="display:flex;gap:8px"><input id="employee" value="Kauê" maxlength="60" autocomplete="name" enterkeyhint="done" aria-label="Nome do funcionário"><button class="primary" id="saveName" style="flex:0 0 auto">Gravar nome</button></div></div><label class="field">Perfil<select id="role"><option value="func">Funcionário</option><option value="ger">Gerente</option><option value="both">Os dois</option></select></label><label class="field" id="monthField">Mês de referência<input id="month" type="month"></label></div><div class="help" style="margin-top:7px">Este controle é individual. O nome e os registros são salvos automaticamente neste aparelho. <b id="saved" style="color:var(--green)"></b></div><button class="subtle" id="closeProfile" style="width:100%;margin-top:10px">Fechar</button><div class="help" style="margin-top:6px">Perfil: "Funcionário" mostra só a sua escala; "Gerente" mostra só a equipe; "Os dois" mostra as duas abas.</div></div></details>
 <div id="viewMine">
 <section class="card tc noprint" id="todayCard" hidden></section>
 
@@ -607,14 +607,15 @@ $('modal').addEventListener('click',e=>{if(e.target===$('modal'))close()});
 /* ---------- nome, mês, navegação ---------- */
 const emp=$('employee');
 emp.addEventListener('input',()=>{const v=emp.value.trim();if(!v)return;data.employee=v;updateWho();if(save()){$('saved').textContent='✓ Nome salvo';clearTimeout(savedTimer);savedTimer=setTimeout(()=>{$('saved').textContent=''},2000)}});
-$('saveName').onclick=()=>{const v=emp.value.trim();if(!v){emp.value=data.employee;toast('Digite um nome para gravar');return}data.employee=v;updateWho();if(save())toast('Nome gravado: '+v)};
+$('saveName').onclick=()=>{const v=emp.value.trim();if(!v){emp.value=data.employee;toast('Digite um nome para gravar');return}data.employee=v;updateWho();if(save()){toast('Nome gravado: '+v);$('profileCard').hidden=true}};
 emp.addEventListener('blur',()=>{if(!emp.value.trim())emp.value=data.employee});
 emp.addEventListener('keydown',e=>{if(e.key==='Enter')emp.blur()});
 $('warnClose').onclick=()=>{$('warn').hidden=true};
 function setMonthNow(){const n=new Date();$('month').value=n.getFullYear()+'-'+pad(n.getMonth()+1)}
 function shiftMonth(n){const {y,m}=selected(),d=new Date(y,m+n,1);$('month').value=d.getFullYear()+'-'+pad(d.getMonth()+1);render()}
 $('today').onclick=()=>{setMonthNow();render();const t=document.querySelector('.day.today');if(t)t.scrollIntoView({block:'center',behavior:'smooth'})};
-$('editName').onclick=()=>{const c=$('profileCard');c.open=true;if(c.scrollIntoView)c.scrollIntoView({block:'center'});$('employee').focus();$('employee').select()};
+$('editName').onclick=()=>{const c=$('profileCard');if(!c.hidden){c.hidden=true;return}c.hidden=false;c.open=true;if(c.scrollIntoView)c.scrollIntoView({block:'center'});$('employee').focus();$('employee').select()};
+$('closeProfile').onclick=()=>{$('profileCard').hidden=true};
 $('month').onchange=render;$('prev').onclick=()=>shiftMonth(-1);$('next').onclick=()=>shiftMonth(1);
 $('print').onclick=()=>window.print();
 
