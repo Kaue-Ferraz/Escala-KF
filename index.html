@@ -62,9 +62,15 @@ button{cursor:pointer;font-weight:600}
 .actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1;min-width:130px}
 .modal{position:fixed;inset:0;background:#0b1715a8;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}
 .modal.open{display:flex}
-.sheet{background:var(--card);width:min(100%,560px);border-radius:18px 18px 14px 14px;padding:17px;max-height:92vh;overflow:auto}
-.sheet h2{margin:0 0 12px}.sheet .field{margin:10px 0;clear:both}.sheet textarea{min-height:75px}
-.close{float:right}
+.sheet{background:var(--card);width:min(100%,560px);border-radius:18px 18px 14px 14px;padding:0;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);display:flex;flex-direction:column;overflow:hidden}
+.shead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 16px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.sheet h2{margin:0;font-size:18px}
+.close{flex:0 0 auto;padding:7px 12px}
+.sbody{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:4px 16px 10px;flex:1 1 auto;min-height:0}
+.sfoot{padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);flex:0 0 auto}
+.sheet .field{margin:8px 0}.sheet textarea{min-height:56px}
+body.lock{overflow:hidden}
+@media(max-width:420px){.modal{padding:8px}.sheet input,.sheet select,.sheet textarea{padding:9px}.sheet .field{margin:6px 0;font-size:12px}.card{margin:8px 0}.stat b{font-size:20px}h1{font-size:20px}}
 .footer{text-align:center;color:var(--muted);font-size:11px;margin-top:18px}
 @media(min-width:650px){.day{height:82px;padding:8px 4px}.day .st{font-size:12px}.day .tag{font-size:11px}.modal{align-items:center}.sheet{border-radius:16px}}
 @media(max-width:420px){main{padding:12px 9px 25px}.card{padding:11px}.stats{grid-template-columns:repeat(2,1fr)}.calendar{gap:3px}.day{height:62px;padding:4px 1px;border-radius:7px}.day .st{font-size:9px;letter-spacing:-.2px}.day .tag{font-size:8px}.weekday{font-size:10px}.monthbar .monthname{font-size:16px}}
@@ -200,17 +206,17 @@ main h2{font-size:18px}
 <div class="footer">Os dados são pessoais e ficam armazenados localmente neste aparelho.</div>
 </main>
 
-<div class="modal" id="modal"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dayTitle"><button class="close noprint" id="close">Fechar ✕</button><h2 id="dayTitle">Editar dia</h2>
+<div class="modal" id="modal"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dayTitle"><div class="shead"><h2 id="dayTitle">Editar dia</h2><button class="close noprint" id="close">Fechar ✕</button></div><div class="sbody">
 <label class="field">Situação do dia<select id="status"><option>Trabalho</option><option>Folga</option><option>Repouso</option><option value="Plantão">Somente plantão</option><option>Feriado</option><option>Férias</option><option>Afastamento</option><option value="Atestado">Atestado</option><option value="Consulta">Consulta médica</option><option>Outro</option></select></label>
 <label class="field check" id="dutyCheck"><input id="dutyEnabled" type="checkbox"> Também estou de plantão (sobreaviso) neste dia</label>
 <div id="workTimes"><div class="row"><label class="field">Entrada<input id="start" type="time"></label><label class="field">Saída<input id="end" type="time"></label><label class="field">Intervalo (min)<input id="break" type="number" min="0" max="720" inputmode="numeric"></label></div><div class="help" id="dayHours"></div></div>
-<div id="consTimes" hidden><div class="help" style="margin:8px 0">Informe a jornada normal acima e o horário da consulta abaixo. O tempo da consulta é descontado das horas trabalhadas.</div><div class="row"><label class="field">Consulta – início<input id="consStart" type="time"></label><label class="field">Consulta – fim<input id="consEnd" type="time"></label></div></div>
+<div id="consTimes" hidden><div class="help" style="margin:8px 0">Informe a jornada normal acima e o horário da consulta abaixo.</div><div class="row"><label class="field">Consulta – início<input id="consStart" type="time"></label><label class="field">Consulta – fim<input id="consEnd" type="time"></label></div><label class="field check"><input id="consDeduct" type="checkbox" checked> Descontar o tempo da consulta das horas trabalhadas</label><div class="help">Desmarque quando a consulta não deve ser descontada (ex.: abonada ou compensada).</div></div>
 <div id="atestadoHelp" class="help" hidden style="margin:8px 0">Para atestado de vários dias, use "Repetir até" no fim desta tela.</div>
 <div id="dutyTimes" hidden><div class="help" style="margin:8px 0">Horários de plantão. São somados à parte, nunca nas horas trabalhadas. Deixe em branco o período que não usar.</div><div class="row"><label class="field">Plantão 1 – início<input id="dutyStart1" type="time"></label><label class="field">Plantão 1 – fim<input id="dutyEnd1" type="time"></label></div><div class="row"><label class="field">Plantão 2 – início<input id="dutyStart2" type="time"></label><label class="field">Plantão 2 – fim<input id="dutyEnd2" type="time"></label></div></div>
 <label class="field">Observações<textarea id="note" maxlength="300" placeholder="Ex.: home office, troca de dia, motivo da folga..."></textarea></label>
 <label class="field">Repetir até (opcional, útil para férias, atestados e afastamentos)<input id="until" type="date"></label>
 <label class="field check"><input id="skipOff" type="checkbox"> Não alterar repousos e feriados nesse intervalo</label>
-<div class="actions"><button class="primary" id="saveDay">Salvar</button><button class="danger" id="clearDay">Voltar ao padrão</button></div></div></div>
+</div><div class="sfoot actions"><button class="primary" id="saveDay">Salvar</button><button class="danger" id="clearDay">Voltar ao padrão</button></div></div></div>
 
 <script>
 (()=>{
@@ -345,7 +351,7 @@ function clean(k,raw){
   v.end=isTime(r.end)?r.end:(r.end===''?'':w.end);
   if(Number.isFinite(r.break)&&r.break>=0)v.break=r.break;
  }
- if(status==='Consulta'){v.consStart=isTime(r.consStart)?r.consStart:'';v.consEnd=isTime(r.consEnd)?r.consEnd:''}
+ if(status==='Consulta'){v.consStart=isTime(r.consStart)?r.consStart:'';v.consEnd=isTime(r.consEnd)?r.consEnd:'';v.consDeduct=r.consDeduct!==false}
  if(v.dutyEnabled){const dd=dutyDef(k),none=DUTY_KEYS.every(f=>!r[f]);DUTY_KEYS.forEach(f=>v[f]=none?dd[f]:(isTime(r[f])?r[f]:''))}
  return v;
 }
@@ -361,7 +367,7 @@ function workMinutes(k,v){
  if(v.status!=='Trabalho'&&v.status!=='Consulta')return 0;
  const pause=v.break!==undefined?v.break:defBreak(k);
  let m=span(v.start,v.end)-pause;
- if(v.status==='Consulta')m-=overlap(v.start,v.end,v.consStart,v.consEnd);
+ if(v.status==='Consulta'&&v.consDeduct!==false)m-=overlap(v.start,v.end,v.consStart,v.consEnd);
  return Math.max(0,m);
 }
 function dutyMinutes(v){return v.dutyEnabled?span(v.dutyStart1,v.dutyEnd1)+span(v.dutyStart2,v.dutyEnd2):0}
@@ -447,7 +453,7 @@ function renderYear(y,todayKey){
 function renderToday(k){
  const el=$('todayCard'),v=getDay(k),st=v.status,dt=new Date(k+'T12:00:00'),info=[];
  if((st==='Trabalho'||st==='Consulta')&&v.start&&v.end)info.push(v.start+'–'+v.end+' (intervalo '+fmt(v.break!==undefined?v.break:defBreak(k))+')');
- if(st==='Consulta'&&v.consStart&&v.consEnd)info.push('consulta '+v.consStart+'–'+v.consEnd);
+ if(st==='Consulta'&&v.consStart&&v.consEnd)info.push('consulta '+v.consStart+'–'+v.consEnd+(v.consDeduct===false?' (sem desconto)':''));
  if(v.dutyEnabled)info.push('Sobreaviso '+dutyText(v));
  if(v.note)info.push(v.note);
  const w=weekInfo(addDays(dt,-dt.getDay())),t=data.settings.restTarget;
@@ -476,7 +482,7 @@ function render(){
   const label=pad(d)+'/'+pad(m+1)+' '+weekdays[new Date(y,m,d).getDay()];
   const info=[stLabel(st)];
   if((st==='Trabalho'||st==='Consulta')&&v.start&&v.end)info[0]+=' '+v.start+'–'+v.end;
-  if(st==='Consulta'&&v.consStart&&v.consEnd)info.push('consulta '+v.consStart+'–'+v.consEnd);
+  if(st==='Consulta'&&v.consStart&&v.consEnd)info.push('consulta '+v.consStart+'–'+v.consEnd+(v.consDeduct===false?' (sem desconto)':''));
   if(v.dutyEnabled)info.push((only?'':'Plantão ')+dutyText(v));
   if(v.note)info.push(v.note);
   html+='<button class="day'+(k===todayKey?' today':'')+(v.note?' has-note':'')+'" data-date="'+k+'" data-status="'+st+'" data-duty="'+(v.dutyEnabled?1:0)+'" aria-label="'+escapeHtml(label+': '+info.join(', '))+'"><span class="num">'+d+'</span><span class="st">'+(SHORT[st]||st)+'</span>'+(v.dutyEnabled&&!only?'<span class="tag">Plantão</span>':'')+'</button>';
@@ -508,13 +514,13 @@ function openDay(k){
  $('status').value=v.status;
  $('start').value=v.start||w.start;$('end').value=v.end||w.end;
  $('break').value=v.break===undefined?defBreak(k):v.break;
- $('consStart').value=v.consStart||'';$('consEnd').value=v.consEnd||'';
+ $('consStart').value=v.consStart||'';$('consEnd').value=v.consEnd||'';$('consDeduct').checked=v.consDeduct!==false;
  $('dutyEnabled').checked=v.dutyEnabled;
  DUTY_KEYS.forEach(f=>$(f).value=v.dutyEnabled?v[f]:dd[f]);
  $('note').value=v.note;$('until').value='';$('until').min=k;$('skipOff').checked=false;
- previousStatus=v.status;showTimeFields();$('modal').classList.add('open');
+ previousStatus=v.status;showTimeFields();$('modal').classList.add('open');document.body.classList.add('lock');document.querySelector('.sbody').scrollTop=0;
 }
-function close(){$('modal').classList.remove('open')}
+function close(){$('modal').classList.remove('open');document.body.classList.remove('lock')}
 $('status').addEventListener('focus',()=>previousStatus=$('status').value);
 $('status').addEventListener('change',()=>{const st=$('status').value;if(previousStatus==='Plantão'&&st!=='Plantão')$('dutyEnabled').checked=false;previousStatus=st;showTimeFields()});
 $('dutyEnabled').addEventListener('change',showTimeFields);
@@ -522,14 +528,16 @@ function updateDayHours(){
  const st=$('status').value,el=$('dayHours');
  if(st!=='Trabalho'&&st!=='Consulta'){el.textContent='';return}
  const b=$('break').value===''?defBreak(activeDate):Math.max(0,Number($('break').value));
- const v={status:st,start:$('start').value,end:$('end').value,break:b,consStart:$('consStart').value,consEnd:$('consEnd').value};
+ const ded=$('consDeduct').checked;
+ const v={status:st,start:$('start').value,end:$('end').value,break:b,consStart:$('consStart').value,consEnd:$('consEnd').value,consDeduct:ded};
  const cons=st==='Consulta'?overlap(v.start,v.end,v.consStart,v.consEnd):0;
- el.textContent='Horas contadas: '+fmt(workMinutes(activeDate,v))+' (jornada '+fmt(span(v.start,v.end))+' − intervalo '+fmt(b)+(cons?' − consulta '+fmt(cons):'')+'). Intervalo padrão deste dia: '+fmt(defBreak(activeDate))+'.';
+ el.textContent='Horas contadas: '+fmt(workMinutes(activeDate,v))+' (jornada '+fmt(span(v.start,v.end))+' − intervalo '+fmt(b)+(cons&&ded?' − consulta '+fmt(cons):'')+(cons&&!ded?'; consulta de '+fmt(cons)+' não descontada':'')+'). Intervalo padrão deste dia: '+fmt(defBreak(activeDate))+'.';
 }
 ['start','end','break','consStart','consEnd'].forEach(i=>$(i).addEventListener('input',updateDayHours));
+$('consDeduct').addEventListener('change',updateDayHours);
 function rangeKeys(from,to){const out=[],d=new Date(from+'T12:00:00');let k=from;while(k<=to&&out.length<367){out.push(k);d.setDate(d.getDate()+1);k=keyOf(d)}return out}
 $('saveDay').onclick=()=>{
- const v={status:$('status').value,start:$('start').value,end:$('end').value,dutyEnabled:$('dutyEnabled').checked,note:$('note').value.trim(),consStart:$('consStart').value,consEnd:$('consEnd').value};
+ const v={status:$('status').value,start:$('start').value,end:$('end').value,dutyEnabled:$('dutyEnabled').checked,note:$('note').value.trim(),consStart:$('consStart').value,consEnd:$('consEnd').value,consDeduct:$('consDeduct').checked};
  if($('break').value!==''){const n=Math.max(0,Number($('break').value));if(n!==defBreak(activeDate))v.break=n}
  DUTY_KEYS.forEach(f=>v[f]=$(f).value);
  const until=$('until').value;
