@@ -3,112 +3,487 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#145b50"><link rel="manifest" href="manifest.webmanifest"><title>Controle Jornada KF</title>
-<meta name="description" content="Controle pessoal de jornada: trabalho, repousos e plantões.">
-<link rel="icon" type="image/png" href="data:image/png;base64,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">
-<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="description" content="Controle pessoal de jornada: trabalho, repousos, plantões, atestados e consultas.">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Jornada KF"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>(function(){var t;try{t=localStorage.getItem('jornada_kf_tema')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
 <style>
 :root{--bg:#f3f6f5;--card:#fff;--ink:#172b28;--muted:#647571;--line:#dce5e1;--green:#145b50;--soft:#e5f2ee;--shadow:0 2px 10px #183c3010}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:920px;margin:auto;padding:16px 13px 34px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.brand{font-size:13px;color:var(--muted)}h1{font-size:23px;line-height:1.2;margin:2px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;margin:11px 0;box-shadow:var(--shadow)}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.profile input{min-width:150px}.field{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}input,select,textarea,button{font:inherit;border-radius:10px;border:1px solid var(--line);padding:11px;background:#fff;color:var(--ink);min-width:0}input,select,textarea{width:100%}button{cursor:pointer;font-weight:600}.primary{background:var(--green);border-color:var(--green);color:white}.subtle{background:var(--soft);border-color:#cde3da;color:var(--green)}.danger{color:#9c3027}.monthbar{display:flex;align-items:center;justify-content:space-between;gap:8px}.monthbar button{flex:0 0 auto;padding:9px 13px}.monthname{font-size:18px;font-weight:750;text-align:center;flex:1}.monthbar input{max-width:150px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f7faf8;border:1px solid var(--line);border-radius:12px;padding:10px}.stat b{display:block;font-size:23px}.stat span{font-size:12px;color:var(--muted)}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.weekday{text-align:center;color:var(--muted);font-size:11px;font-weight:700;padding:5px 0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:920px;margin:auto;padding:16px 13px 34px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.brand{font-size:13px;color:var(--muted)}
+h1{font-size:23px;line-height:1.2;margin:2px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;margin:11px 0;box-shadow:var(--shadow)}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.profile input{min-width:150px}
+.field{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
+input,select,textarea,button{font:inherit;border-radius:10px;border:1px solid var(--line);padding:11px;background:#fff;color:var(--ink);min-width:0}
+input,select,textarea{width:100%}
+button{cursor:pointer;font-weight:600}
+.primary{background:var(--green);border-color:var(--green);color:white}
+.subtle{background:var(--soft);border-color:#cde3da;color:var(--green)}
+.danger{color:#9c3027}
+.monthbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.monthbar button{flex:0 0 auto;padding:9px 13px}
+.monthname{font-size:18px;font-weight:750;text-align:center;flex:1}
+.monthbar input{max-width:150px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#f7faf8;border:1px solid var(--line);border-radius:12px;padding:10px}
+.stat b{display:block;font-size:23px}.stat span{font-size:12px;color:var(--muted)}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.weekday{text-align:center;color:var(--muted);font-size:11px;font-weight:700;padding:5px 0}
 .day{height:70px;padding:5px 2px;border:1px solid var(--line);border-radius:9px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;overflow:hidden;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.day .num{font-weight:750;font-size:14px;line-height:1.1}.day .st{font-size:10px;line-height:1.15;white-space:nowrap;max-width:100%;overflow:hidden}.day .tag{font-size:9px;line-height:1.2;font-weight:700;color:#8c1d1b;white-space:nowrap}
-.day.empty{background:transparent;border-color:transparent;pointer-events:none}.day.today{outline:3px solid var(--green);outline-offset:-1px}
+.day .num{font-weight:750;font-size:14px;line-height:1.1}
+.day .st{font-size:10px;line-height:1.15;white-space:nowrap;max-width:100%;overflow:hidden}
+.day .tag{font-size:9px;line-height:1.2;font-weight:700;color:#8c1d1b;white-space:nowrap}
+.day.empty{background:transparent;border-color:transparent;pointer-events:none}
+.day.today{outline:3px solid var(--green);outline-offset:-1px}
 .day.has-note::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--ink)}
-[data-status="Trabalho"]{--c:#c6ecd2;--b:#7cc795}[data-status="Folga"]{--c:#ffdcb5;--b:#eaa25a}[data-status="Repouso"]{--c:#d3e3ff;--b:#8fb2f0}[data-status="Plantão"]{--c:#ffc9c9;--b:#e2605f}[data-status="Feriado"]{--c:#fff0a0;--b:#e0c94f}[data-status="Férias"]{--c:#e4d7ff;--b:#b79cf0}[data-status="Afastamento"]{--c:#e2e2e2;--b:#b0b0b0}[data-status="Outro"]{--c:#f3e4d7;--b:#bfa288}
+[data-status="Trabalho"]{--c:#c6ecd2;--b:#7cc795}
+[data-status="Folga"]{--c:#ffdcb5;--b:#eaa25a}
+[data-status="Repouso"]{--c:#d3e3ff;--b:#8fb2f0}
+[data-status="Plantão"]{--c:#ffc9c9;--b:#e2605f}
+[data-status="Feriado"]{--c:#fff0a0;--b:#e0c94f}
+[data-status="Férias"]{--c:#e4d7ff;--b:#b79cf0}
+[data-status="Afastamento"]{--c:#e2e2e2;--b:#b0b0b0}
+[data-status="Atestado"]{--c:#ffd3ea;--b:#e58bbd}
+[data-status="Consulta"]{--c:#c9f0f5;--b:#62bfcc}
+[data-status="Outro"]{--c:#f3e4d7;--b:#bfa288}
 .day[data-status]{background:var(--c);border-color:var(--b)}
 .day[data-duty="1"]:not([data-status="Plantão"]){background:linear-gradient(180deg,var(--c) 62%,#ffc9c9 62%);border-color:#e2605f}
 .day[data-duty="1"]:not([data-status="Plantão"]) .tag{margin-top:auto}
-.legend{display:flex;gap:7px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;background:var(--c);border:1px solid var(--b);-webkit-print-color-adjust:exact;print-color-adjust:exact}.help{color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1;min-width:130px}.modal{position:fixed;inset:0;background:#0b1715a8;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}.modal.open{display:flex}.sheet{background:var(--card);width:min(100%,560px);border-radius:18px 18px 14px 14px;padding:17px;max-height:92vh;overflow:auto}.sheet h2{margin:0 0 12px}.sheet .field{margin:10px 0;clear:both}.sheet textarea{min-height:75px}.close{float:right}.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:18px}
+.legend{display:flex;gap:7px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;background:var(--c);border:1px solid var(--b);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.help{color:var(--muted);font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1;min-width:130px}
+.modal{position:fixed;inset:0;background:#0b1715a8;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}
+.modal.open{display:flex}
+.sheet{background:var(--card);width:min(100%,560px);border-radius:18px 18px 14px 14px;padding:17px;max-height:92vh;overflow:auto}
+.sheet h2{margin:0 0 12px}.sheet .field{margin:10px 0;clear:both}.sheet textarea{min-height:75px}
+.close{float:right}
+.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:18px}
 @media(min-width:650px){.day{height:82px;padding:8px 4px}.day .st{font-size:12px}.day .tag{font-size:11px}.modal{align-items:center}.sheet{border-radius:16px}}
 @media(max-width:420px){main{padding:12px 9px 25px}.card{padding:11px}.stats{grid-template-columns:repeat(2,1fr)}.calendar{gap:3px}.day{height:62px;padding:4px 1px;border-radius:7px}.day .st{font-size:9px;letter-spacing:-.2px}.day .tag{font-size:8px}.weekday{font-size:10px}.monthbar .monthname{font-size:16px}}
 [hidden]{display:none!important}
-.item{display:flex;gap:10px;width:100%;text-align:left;font-weight:400;border:0;border-top:1px solid var(--line);border-radius:0;padding:9px 2px;background:transparent}.item b{flex:0 0 74px}.item span{flex:1;overflow-wrap:anywhere}
+.item{display:flex;gap:10px;width:100%;text-align:left;font-weight:400;border:0;border-top:1px solid var(--line);border-radius:0;padding:9px 2px;background:transparent}
+.item b{flex:0 0 74px}.item span{flex:1;overflow-wrap:anywhere}
+.wk{cursor:default}.wk b{flex:0 0 108px}
+.ok{color:var(--green);font-weight:650}.bad{color:#9c3027;font-weight:650}
 .check{flex-direction:row;align-items:center;gap:9px;color:var(--ink)}.check input{width:auto}
 :focus-visible{outline:2px solid var(--green);outline-offset:2px}
 main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:calc(25px + env(safe-area-inset-bottom))}
 .who{font-weight:650;color:var(--green);font-size:15px;overflow-wrap:anywhere}
-.warn{background:#fff4e5;border-color:#f2d1a8;display:flex;gap:10px;align-items:flex-start}.warn p{margin:0;flex:1;font-size:13px}.warn button{flex:0 0 auto;padding:7px 11px}
-.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw;text-align:center}.toast.show{opacity:1}
+.warn{background:#fff4e5;border-color:#f2d1a8;display:flex;gap:10px;align-items:flex-start}
+.warn p{margin:0;flex:1;font-size:13px}.warn button{flex:0 0 auto;padding:7px 11px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
 .daybtn{padding:7px 14px}
+.tblwrap{overflow-x:auto}
+.ann{width:100%;border-collapse:collapse;font-size:12px}
+.ann th,.ann td{padding:6px 4px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.ann th:first-child,.ann td:first-child{text-align:left}
+.ann th{color:var(--muted);font-weight:700}.ann tfoot td{font-weight:750;border-bottom:0}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.sub{font-size:13px;font-weight:700;margin:14px 0 6px}
+.hrow{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:7px 2px;font-size:13px}
+.hrow span{flex:1;overflow-wrap:anywhere}.hrow button{flex:0 0 auto;padding:5px 10px;font-size:12px}
+details summary{cursor:pointer;font-weight:650;color:var(--green);margin:8px 0}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 @media print{body{background:#fff;font-size:11px}main{max-width:none;padding:0}.noprint,.modal{display:none!important}.card{box-shadow:none;border:0;padding:4px;margin:4px 0}.day{height:54px;break-inside:avoid}.day .st{font-size:9px}.stats{grid-template-columns:repeat(6,1fr)}.item{break-inside:avoid}.stat{padding:5px}.stat b{font-size:16px}.monthname{font-size:16px}.calendar{gap:3px}.day.empty{visibility:hidden}h1{font-size:18px}}
-@media screen{:root[data-theme="dark"]{--bg:#0e1514;--card:#17211f;--ink:#e6efec;--muted:#9db0ab;--line:#2c3b37;--green:#5cc7b0;--soft:#1d332e;--shadow:none;color-scheme:dark}[data-theme="dark"] :is(input,select,textarea,button){background:var(--card);color:var(--ink);border-color:var(--line)}[data-theme="dark"] .primary{background:#1c7565;border-color:#1c7565;color:#fff}[data-theme="dark"] .subtle{background:var(--soft);color:var(--green)}[data-theme="dark"] .danger{color:#ff9a8f}[data-theme="dark"] .stat{background:#1b2725}[data-theme="dark"] .item{background:transparent;border-color:var(--line)}[data-theme="dark"] .warn{background:#3a2c14;border-color:#6b5124}[data-theme="dark"] .toast{color:#0e1514}[data-theme="dark"] [data-status="Trabalho"]{--c:#1d4a30;--b:#3f8a5c}[data-theme="dark"] [data-status="Folga"]{--c:#5a3a17;--b:#b47a35}[data-theme="dark"] [data-status="Repouso"]{--c:#1f3358;--b:#4a6fb0}[data-theme="dark"] [data-status="Plantão"]{--c:#5c2526;--b:#c0524f}[data-theme="dark"] [data-status="Feriado"]{--c:#4c4312;--b:#9d8c2c}[data-theme="dark"] [data-status="Férias"]{--c:#3a2c5c;--b:#7d64b5}[data-theme="dark"] [data-status="Afastamento"]{--c:#3a3f3e;--b:#6d7573}[data-theme="dark"] [data-status="Outro"]{--c:#453527;--b:#8c7158}[data-theme="dark"] .day[data-status]{background:var(--c);border-color:var(--b)}[data-theme="dark"] .day[data-duty="1"]:not([data-status="Plantão"]){background:linear-gradient(180deg,var(--c) 62%,#5c2526 62%);border-color:#c0524f}[data-theme="dark"] .day .tag{color:#ffc4c0}[data-theme="dark"] .day.empty{background:transparent;border-color:transparent}}
+@media screen{:root[data-theme="dark"]{--bg:#0e1514;--card:#17211f;--ink:#e6efec;--muted:#9db0ab;--line:#2c3b37;--green:#5cc7b0;--soft:#1d332e;--shadow:none;color-scheme:dark}
+[data-theme="dark"] :is(input,select,textarea,button){background:var(--card);color:var(--ink);border-color:var(--line)}
+[data-theme="dark"] .primary{background:#1c7565;border-color:#1c7565;color:#fff}
+[data-theme="dark"] .subtle{background:var(--soft);color:var(--green)}
+[data-theme="dark"] .danger{color:#ff9a8f}[data-theme="dark"] .bad{color:#ff9a8f}
+[data-theme="dark"] .stat{background:#1b2725}
+[data-theme="dark"] .item{background:transparent;border-color:var(--line)}
+[data-theme="dark"] .warn{background:#3a2c14;border-color:#6b5124}
+[data-theme="dark"] .toast{color:#0e1514}
+[data-theme="dark"] [data-status="Trabalho"]{--c:#1d4a30;--b:#3f8a5c}
+[data-theme="dark"] [data-status="Folga"]{--c:#5a3a17;--b:#b47a35}
+[data-theme="dark"] [data-status="Repouso"]{--c:#1f3358;--b:#4a6fb0}
+[data-theme="dark"] [data-status="Plantão"]{--c:#5c2526;--b:#c0524f}
+[data-theme="dark"] [data-status="Feriado"]{--c:#4c4312;--b:#9d8c2c}
+[data-theme="dark"] [data-status="Férias"]{--c:#3a2c5c;--b:#7d64b5}
+[data-theme="dark"] [data-status="Afastamento"]{--c:#3a3f3e;--b:#6d7573}
+[data-theme="dark"] [data-status="Atestado"]{--c:#5a2442;--b:#b5628f}
+[data-theme="dark"] [data-status="Consulta"]{--c:#16474f;--b:#3f94a1}
+[data-theme="dark"] [data-status="Outro"]{--c:#453527;--b:#8c7158}
+[data-theme="dark"] .day[data-status]{background:var(--c);border-color:var(--b)}
+[data-theme="dark"] .day[data-duty="1"]:not([data-status="Plantão"]){background:linear-gradient(180deg,var(--c) 62%,#5c2526 62%);border-color:#c0524f}
+[data-theme="dark"] .day .tag{color:#ffc4c0}
+[data-theme="dark"] .day.empty{background:transparent;border-color:transparent}}
 .topbtns{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
 </style></head>
 <body><main>
 <section class="card warn noprint" id="warn" hidden role="alert"><p id="warnText"></p><button class="subtle" id="warnClose">Entendi</button></section>
 <div class="top"><div><div class="brand">CONTROLE PESSOAL · FDC SISTEMAS</div><h1>Controle Jornada KF</h1><div class="who" id="who"></div></div><div class="topbtns noprint"><button class="subtle" id="theme"></button><button class="subtle" id="editName">Editar nome</button></div></div>
+
 <section class="card profile noprint"><div class="row"><div class="field">Funcionário<div style="display:flex;gap:8px"><input id="employee" value="Kauê" maxlength="60" autocomplete="name" enterkeyhint="done" aria-label="Nome do funcionário"><button class="primary" id="saveName" style="flex:0 0 auto">Gravar nome</button></div></div><label class="field">Mês de referência<input id="month" type="month"></label></div><div class="help" style="margin-top:7px">Este controle é individual. O nome e os registros são salvos automaticamente neste aparelho. <b id="saved" style="color:var(--green)"></b></div></section>
-<section class="card"><div class="monthbar"><button class="noprint" id="prev" aria-label="Mês anterior">‹</button><div class="monthname" id="monthTitle">Janeiro de 2027</div><button class="noprint" id="next" aria-label="Próximo mês">›</button></div><div class="noprint" style="text-align:center;margin-top:8px"><button class="subtle daybtn" id="today">Ir para hoje</button></div><div class="help noprint" style="margin:7px 0 12px">Dias úteis começam como Trabalho (08:00–17:30), fins de semana como Repouso e feriados nacionais como Feriado. Toque em um dia para ver os detalhes ou alterar.</div><div class="calendar" id="calendar"></div><div class="legend" style="margin-top:12px"><span data-status="Trabalho"><i class="dot"></i>Trabalho</span><span data-status="Folga"><i class="dot"></i>Folga</span><span data-status="Repouso"><i class="dot"></i>Repouso</span><span data-status="Plantão"><i class="dot"></i>Plantão</span><span data-status="Feriado"><i class="dot"></i>Feriado</span><span data-status="Férias"><i class="dot"></i>Férias</span><span data-status="Afastamento"><i class="dot"></i>Afastamento</span><span data-status="Outro"><i class="dot"></i>Outro</span><span>Faixa vermelha embaixo = também há plantão</span><span>● = tem observação</span></div></section>
-<section class="card"><h2 style="margin:0 0 10px">Resumo do mês</h2><div class="stats"><div class="stat"><b id="worked">0</b><span>Dias de trabalho</span></div><div class="stat"><b id="off">0</b><span>Folgas</span></div><div class="stat"><b id="rest">0</b><span>Repousos</span></div><div class="stat"><b id="duty">0</b><span>Dias com plantão</span></div><div class="stat"><b id="hours">0h</b><span>Horas trabalhadas</span></div><div class="stat"><b id="dutyHours">0h</b><span>Horas de plantão</span></div></div><div class="help" id="otherSummary" style="margin-top:9px"></div></section>
+
+<section class="card"><div class="monthbar"><button class="noprint" id="prev" aria-label="Mês anterior">‹</button><div class="monthname" id="monthTitle"></div><button class="noprint" id="next" aria-label="Próximo mês">›</button></div>
+<div class="noprint" style="text-align:center;margin-top:8px"><button class="subtle daybtn" id="today">Ir para hoje</button></div>
+<div class="help noprint" style="margin:7px 0 12px">Os dias começam conforme a escala configurada (veja "Configurações da escala" mais abaixo). Toque em um dia para ver os detalhes ou alterar.</div>
+<div class="calendar" id="calendar"></div>
+<div class="legend" style="margin-top:12px"><span data-status="Trabalho"><i class="dot"></i>Trabalho</span><span data-status="Folga"><i class="dot"></i>Folga</span><span data-status="Repouso"><i class="dot"></i>Repouso</span><span data-status="Plantão"><i class="dot"></i>Plantão</span><span data-status="Feriado"><i class="dot"></i>Feriado</span><span data-status="Férias"><i class="dot"></i>Férias</span><span data-status="Afastamento"><i class="dot"></i>Afastamento</span><span data-status="Atestado"><i class="dot"></i>Atestado</span><span data-status="Consulta"><i class="dot"></i>Consulta médica</span><span data-status="Outro"><i class="dot"></i>Outro</span><span>Faixa vermelha embaixo = também há plantão</span><span>● = tem observação</span></div></section>
+
+<section class="card"><h2 style="margin:0 0 10px">Resumo do mês</h2><div class="stats"><div class="stat"><b id="worked">0</b><span>Dias de trabalho</span></div><div class="stat"><b id="off">0</b><span>Folgas</span></div><div class="stat"><b id="rest">0</b><span id="restLbl">Repousos</span></div><div class="stat"><b id="duty">0</b><span>Dias com plantão</span></div><div class="stat"><b id="hours">0h</b><span>Horas trabalhadas</span></div><div class="stat"><b id="dutyHours">0h</b><span>Horas de plantão</span></div></div><div class="help" id="otherSummary" style="margin-top:9px"></div></section>
+
+<section class="card"><h2 style="margin:0 0 4px">Repouso por semana</h2><div class="help" id="weekHelp" style="margin-bottom:6px"></div><div id="weeks"></div></section>
+
 <section class="card"><h2 style="margin:0 0 6px">Plantões e observações</h2><div id="details"></div></section>
-<section class="card noprint"><h2 style="margin:0 0 10px">Ações</h2><div class="actions"><button class="primary" id="shareImg">Compartilhar imagem</button><button class="subtle" id="saveImg">Salvar imagem</button><button class="subtle" id="print">Imprimir / Salvar PDF</button><button class="subtle" id="csv">Exportar mês (CSV)</button><button class="subtle" id="backup">Fazer backup</button><button class="subtle" id="restore">Restaurar backup</button></div><input type="file" id="backupFile" accept="application/json,.json" hidden><div class="help" style="margin-top:9px">A imagem mostra o calendário, o resumo e os horários de plantão do mês escolhido. As observações não entram.</div><div class="help" style="margin-top:6px">Faça um backup antes de trocar de aparelho ou limpar os dados do navegador.</div><div class="help" id="backupInfo" style="margin-top:4px"></div></section>
+
+<section class="card"><h2 style="margin:0 0 4px" id="yearTitle">Resumo anual</h2><div class="help" style="margin-bottom:8px">Dias de cada tipo e horas por mês. Dias futuros entram como previstos pela escala padrão.</div><div class="tblwrap"><table class="ann" id="yearTable"></table></div><div class="help" id="yearOther" style="margin-top:9px"></div></section>
+
+<section class="card noprint"><h2 style="margin:0 0 10px">Ações</h2><div class="actions"><button class="primary" id="shareImg">Compartilhar imagem</button><button class="subtle" id="saveImg">Salvar imagem</button><button class="subtle" id="print">Imprimir / Salvar PDF</button><button class="subtle" id="csv">Exportar mês (CSV)</button><button class="subtle" id="backup">Fazer backup</button><button class="subtle" id="restore">Restaurar backup</button></div><input type="file" id="backupFile" accept="application/json,.json" hidden><div class="help" style="margin-top:9px">A imagem mostra o calendário, o resumo e os horários de plantão do mês escolhido. As observações não entram.</div><div class="help" style="margin-top:6px">Faça um backup antes de trocar de aparelho ou limpar os dados do navegador. O backup inclui também as configurações e os feriados.</div><div class="help" id="backupInfo" style="margin-top:4px"></div></section>
+
+<section class="card noprint" id="settingsCard"><h2 style="margin:0 0 4px">Configurações da escala</h2><div class="help">Definem como cada dia começa. Dias que você já editou não mudam; os demais seguem a nova configuração.</div>
+<div class="sub">Repouso</div>
+<div class="grid2"><label class="field">Meta de repousos por semana<input id="setRest" type="number" min="0" max="7" inputmode="numeric"></label><label class="field">Sábado começa como<select id="setSat"><option value="Repouso">Repouso</option><option value="Trabalho">Trabalho</option></select></label></div>
+<div class="help" style="margin-top:6px">A semana vai de domingo a sábado. Só dias marcados como "Repouso" contam para a meta. Semanas com férias, afastamento ou atestado não geram alerta.</div>
+<div class="sub">Horário de trabalho (segunda a sexta)</div>
+<div class="grid3"><label class="field">Entrada<input id="setStart" type="time"></label><label class="field">Saída<input id="setEnd" type="time"></label><label class="field">Intervalo (min)<input id="setBreak" type="number" min="0" max="720" inputmode="numeric"></label></div>
+<div class="sub">Horário de trabalho (sábado)</div>
+<div class="grid3"><label class="field">Entrada<input id="setSatStart" type="time"></label><label class="field">Saída<input id="setSatEnd" type="time"></label><label class="field">Intervalo (min)<input id="setSatBreak" type="number" min="0" max="720" inputmode="numeric"></label></div>
+<div class="help" style="margin-top:6px">O horário do sábado só vale quando o sábado começa como Trabalho, ou quando você marca um sábado como Trabalho. Ajuste ao seu grupo (ex.: intervalo de 1h).</div>
+<div class="sub">Sobreaviso padrão (segunda a sábado)</div>
+<div class="grid2"><label class="field">Período 1 – início<input id="setD1s" type="time"></label><label class="field">Período 1 – fim<input id="setD1e" type="time"></label><label class="field">Período 2 – início<input id="setD2s" type="time"></label><label class="field">Período 2 – fim<input id="setD2e" type="time"></label></div>
+<div class="sub">Sobreaviso padrão (domingo)</div>
+<div class="grid2"><label class="field">Período 1 – início<input id="setSunD1s" type="time"></label><label class="field">Período 1 – fim<input id="setSunD1e" type="time"></label><label class="field">Período 2 – início<input id="setSunD2s" type="time"></label><label class="field">Período 2 – fim<input id="setSunD2e" type="time"></label></div>
+<div class="help" style="margin-top:6px">Esses horários só preenchem os campos quando você marca sobreaviso em um dia. Dá para mudar em cada dia.</div></section>
+
+<section class="card noprint" id="holidayCard"><h2 style="margin:0 0 4px">Feriados</h2><div class="help">Os feriados nacionais e a Sexta-feira Santa já vêm calculados. Adicione aqui os estaduais, municipais e pontos facultativos da sua cidade.</div>
+<div class="sub">Seus feriados adicionados</div><div id="holidayList"></div>
+<div class="sub">Adicionar feriado com data</div>
+<div class="grid2"><label class="field">Nome<input id="hName" maxlength="60" placeholder="Ex.: Aniversário da cidade"></label><label class="field">Data<input id="hDate" type="date"></label></div>
+<label class="field check" style="margin:8px 0"><input id="hYearly" type="checkbox" checked> Repete todo ano na mesma data</label>
+<button class="subtle" id="hAdd" style="width:100%">Adicionar feriado</button>
+<div class="sub">Adicionar feriado móvel</div>
+<div class="row"><select id="hMov"><option value="-48">Segunda de Carnaval</option><option value="-47">Terça de Carnaval</option><option value="60">Corpus Christi</option></select><button class="subtle" id="hAddMov" style="flex:0 0 auto">Adicionar</button></div>
+<div class="sub">Atalho</div>
+<button class="subtle" id="hPreset" style="width:100%">Adicionar feriados de Belo Horizonte (15/08 e 08/12)</button>
+<div class="help" style="margin-top:6px">Confira com o calendário oficial da sua cidade antes de usar. Um dia que você já editou manualmente não muda sozinho.</div>
+<details><summary id="holidayAllTitle">Ver todos os feriados do ano</summary><div id="holidayAll"></div></details></section>
+
 <section class="card noprint" id="installCard"><h2 style="margin:0 0 8px">Atalho na tela inicial</h2><div class="help" id="installHelp" style="margin-bottom:10px"></div><button class="primary" id="install" hidden style="width:100%">Instalar app</button></section>
 <div class="toast noprint" id="toast" role="status" aria-live="polite"></div>
 <div class="footer">Os dados são pessoais e ficam armazenados localmente neste aparelho.</div>
 </main>
+
 <div class="modal" id="modal"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dayTitle"><button class="close noprint" id="close">Fechar ✕</button><h2 id="dayTitle">Editar dia</h2>
-<label class="field">Situação do dia<select id="status"><option>Trabalho</option><option>Folga</option><option>Repouso</option><option value="Plantão">Somente plantão</option><option>Feriado</option><option>Férias</option><option>Afastamento</option><option>Outro</option></select></label>
-<label class="field check" id="dutyCheck"><input id="dutyEnabled" type="checkbox"> Também estou de plantão neste dia</label>
-<div id="workTimes"><div class="row"><label class="field">Entrada<input id="start" type="time"></label><label class="field">Saída<input id="end" type="time"></label><label class="field">Intervalo (min)<input id="break" type="number" min="0" max="720" inputmode="numeric"></label></div><div class="help">Intervalo em branco = automático: 1h30 (1h aos sábados).</div></div>
+<label class="field">Situação do dia<select id="status"><option>Trabalho</option><option>Folga</option><option>Repouso</option><option value="Plantão">Somente plantão</option><option>Feriado</option><option>Férias</option><option>Afastamento</option><option value="Atestado">Atestado</option><option value="Consulta">Consulta médica</option><option>Outro</option></select></label>
+<label class="field check" id="dutyCheck"><input id="dutyEnabled" type="checkbox"> Também estou de plantão (sobreaviso) neste dia</label>
+<div id="workTimes"><div class="row"><label class="field">Entrada<input id="start" type="time"></label><label class="field">Saída<input id="end" type="time"></label><label class="field">Intervalo (min)<input id="break" type="number" min="0" max="720" inputmode="numeric"></label></div><div class="help">Intervalo em branco = automático, conforme as configurações da escala.</div></div>
+<div id="consTimes" hidden><div class="help" style="margin:8px 0">Informe a jornada normal acima e o horário da consulta abaixo. O tempo da consulta é descontado das horas trabalhadas.</div><div class="row"><label class="field">Consulta – início<input id="consStart" type="time"></label><label class="field">Consulta – fim<input id="consEnd" type="time"></label></div></div>
+<div id="atestadoHelp" class="help" hidden style="margin:8px 0">Para atestado de vários dias, use "Repetir até" no fim desta tela.</div>
 <div id="dutyTimes" hidden><div class="help" style="margin:8px 0">Horários de plantão. São somados à parte, nunca nas horas trabalhadas. Deixe em branco o período que não usar.</div><div class="row"><label class="field">Plantão 1 – início<input id="dutyStart1" type="time"></label><label class="field">Plantão 1 – fim<input id="dutyEnd1" type="time"></label></div><div class="row"><label class="field">Plantão 2 – início<input id="dutyStart2" type="time"></label><label class="field">Plantão 2 – fim<input id="dutyEnd2" type="time"></label></div></div>
 <label class="field">Observações<textarea id="note" maxlength="300" placeholder="Ex.: home office, troca de dia, motivo da folga..."></textarea></label>
-<label class="field">Repetir até (opcional, útil para férias e afastamentos)<input id="until" type="date"></label>
+<label class="field">Repetir até (opcional, útil para férias, atestados e afastamentos)<input id="until" type="date"></label>
+<label class="field check"><input id="skipOff" type="checkbox"> Não alterar repousos e feriados nesse intervalo</label>
 <div class="actions"><button class="primary" id="saveDay">Salvar</button><button class="danger" id="clearDay">Voltar ao padrão</button></div></div></div>
+
 <script>
 (()=>{
 'use strict';
-const KEY='meu_controle_jornada_v1';const $=id=>document.getElementById(id);const weekdays=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];const months=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-let data={employee:'Kauê',days:{}},activeDate='',warned=false,toastTimer=0,savedTimer=0;
-const BK_KEY='meu_controle_jornada_ultimo_backup';
+const KEY='meu_controle_jornada_v1',BK_KEY='meu_controle_jornada_ultimo_backup';
+const $=id=>document.getElementById(id);
+const weekdays=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const months=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const STATUSES=['Trabalho','Folga','Repouso','Plantão','Feriado','Férias','Afastamento','Atestado','Consulta','Outro'];
+const LABEL={Consulta:'Consulta médica'};
+const SHORT={Afastamento:'Afast.',Atestado:'Atest.'};
+const stLabel=s=>LABEL[s]||s;
+const NATIONAL_FIXED={'01-01':'Confraternização Universal','04-21':'Tiradentes','05-01':'Dia do Trabalho','09-07':'Independência do Brasil','10-12':'Nossa Senhora Aparecida','11-02':'Finados','11-15':'Proclamação da República','11-20':'Dia Nacional de Zumbi e da Consciência Negra','12-25':'Natal'};
+const DEFAULT_SETTINGS={restTarget:2,saturday:'Repouso',start:'08:00',end:'17:30',breakMin:90,satStart:'08:00',satEnd:'17:30',satBreak:60,duty:{s1:'06:00',e1:'08:00',s2:'18:00',e2:'22:00'},dutySun:{s1:'06:00',e1:'22:00',s2:'',e2:''}};
+const DUTY_KEYS=['dutyStart1','dutyEnd1','dutyStart2','dutyEnd2'];
+let data={employee:'Kauê',days:{},settings:null,holidays:[]},activeDate='',warned=false,toastTimer=0,savedTimer=0,previousStatus='';
+
+/* ---------- utilidades ---------- */
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
 function showWarn(t){$('warnText').textContent=t;$('warn').hidden=false}
 function pad(n){return String(n).padStart(2,'0')}
-const NATIONAL_FIXED={
- '01-01':'Confraternização Universal','04-21':'Tiradentes','05-01':'Dia do Trabalho',
- '09-07':'Independência do Brasil','10-12':'Nossa Senhora Aparecida',
- '11-02':'Finados','11-15':'Proclamação da República',
- '11-20':'Dia Nacional de Zumbi e da Consciência Negra','12-25':'Natal'
-};
-function easterSunday(Y){const a=Y%19,b=Math.floor(Y/100),c=Y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;return new Date(Y,month-1,day)}
-function defaultDay(k){const [Y,M,D]=k.split('-').map(Number),dt=new Date(Y,M-1,D),md=k.slice(5),holiday=NATIONAL_FIXED[md];const easter=easterSunday(Y),goodFriday=new Date(Y,easter.getMonth(),easter.getDate()-2);const isGoodFriday=dt.getFullYear()===goodFriday.getFullYear()&&dt.getMonth()===goodFriday.getMonth()&&dt.getDate()===goodFriday.getDate();if(holiday)return{status:'Feriado',start:'',end:'',note:holiday};if(isGoodFriday)return{status:'Feriado',start:'',end:'',note:'Paixão de Cristo (Sexta-feira Santa)'};if(dt.getDay()===0||dt.getDay()===6)return{status:'Repouso',start:'',end:'',note:''};return{status:'Trabalho',start:'08:00',end:'17:30',note:''}}
-const STATUSES=['Trabalho','Folga','Repouso','Plantão','Feriado','Férias','Afastamento','Outro'];
-const SHORT={Afastamento:'Afast.'};
-const DUTY_DEFAULT={dutyStart1:'06:00',dutyEnd1:'08:00',dutyStart2:'18:00',dutyEnd2:'22:00'};
-const DUTY_KEYS=Object.keys(DUTY_DEFAULT);
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const isTime=t=>typeof t==='string'&&/^\d\d:\d\d$/.test(t);
-/* Completa e valida um registro (também protege contra backups adulterados). */
-function clean(k,raw){const base=defaultDay(k),r=raw&&typeof raw==='object'?raw:{};const status=STATUSES.includes(r.status)?r.status:base.status;const v={status,start:'',end:'',note:String(r.note===undefined?base.note:r.note),dutyEnabled:status==='Plantão'||!!r.dutyEnabled};if(status==='Trabalho'){v.start=isTime(r.start)?r.start:(r.start===''?'':'08:00');v.end=isTime(r.end)?r.end:(r.end===''?'':'17:30');if(Number.isFinite(r.break)&&r.break>=0)v.break=r.break}if(v.dutyEnabled){const none=DUTY_KEYS.every(f=>!r[f]);DUTY_KEYS.forEach(f=>v[f]=none?DUTY_DEFAULT[f]:(isTime(r[f])?r[f]:''))}return v}
+function timeMin(t){const a=(t||'0:0').split(':').map(Number);return a[0]*60+a[1]}
+function keyDate(y,m,d){return y+'-'+pad(m+1)+'-'+pad(d)}
+function keyOf(d){return keyDate(d.getFullYear(),d.getMonth(),d.getDate())}
+function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+const fmt=m=>Math.floor(m/60)+'h'+(m%60?' '+pad(m%60)+'m':'');
+function dmy(d){return pad(d.getDate())+'/'+pad(d.getMonth()+1)}
+
+/* ---------- configurações ---------- */
+function cleanSettings(s){
+ const x=s&&typeof s==='object'?s:{},d=DEFAULT_SETTINGS;
+ const t=(v,f)=>isTime(v)?v:f, tb=(v,f)=>isTime(v)?v:(v===''?'':f);
+ const num=(v,f,mx)=>{if(v===''||v===null||v===undefined)return f;const n=+v;return Number.isFinite(n)&&n>=0&&n<=mx?Math.round(n):f};
+ const duty=(o,f,blankFirst)=>{o=o&&typeof o==='object'?o:{};return{s1:blankFirst?tb(o.s1,f.s1):t(o.s1,f.s1),e1:blankFirst?tb(o.e1,f.e1):t(o.e1,f.e1),s2:tb(o.s2,f.s2),e2:tb(o.e2,f.e2)}};
+ return{restTarget:num(x.restTarget,d.restTarget,7),saturday:x.saturday==='Trabalho'?'Trabalho':'Repouso',start:t(x.start,d.start),end:t(x.end,d.end),breakMin:num(x.breakMin,d.breakMin,720),satStart:t(x.satStart,d.satStart),satEnd:t(x.satEnd,d.satEnd),satBreak:num(x.satBreak,d.satBreak,720),duty:duty(x.duty,d.duty),dutySun:duty(x.dutySun,d.dutySun)}
+}
+function populateSettings(){
+ const s=data.settings;
+ $('setRest').value=s.restTarget;$('setSat').value=s.saturday;
+ $('setStart').value=s.start;$('setEnd').value=s.end;$('setBreak').value=s.breakMin;
+ $('setSatStart').value=s.satStart;$('setSatEnd').value=s.satEnd;$('setSatBreak').value=s.satBreak;
+ $('setD1s').value=s.duty.s1;$('setD1e').value=s.duty.e1;$('setD2s').value=s.duty.s2;$('setD2e').value=s.duty.e2;
+ $('setSunD1s').value=s.dutySun.s1;$('setSunD1e').value=s.dutySun.e1;$('setSunD2s').value=s.dutySun.s2;$('setSunD2e').value=s.dutySun.e2;
+}
+function readSettings(){
+ return{restTarget:$('setRest').value,saturday:$('setSat').value,start:$('setStart').value,end:$('setEnd').value,breakMin:$('setBreak').value,satStart:$('setSatStart').value,satEnd:$('setSatEnd').value,satBreak:$('setSatBreak').value,
+  duty:{s1:$('setD1s').value,e1:$('setD1e').value,s2:$('setD2s').value,e2:$('setD2e').value},
+  dutySun:{s1:$('setSunD1s').value,e1:$('setSunD1e').value,s2:$('setSunD2s').value,e2:$('setSunD2e').value}}
+}
+$('settingsCard').addEventListener('change',()=>{data.settings=cleanSettings(readSettings());populateSettings();save();render();toast('Configuração salva')});
+
+/* ---------- feriados ---------- */
+function easterSunday(Y){const a=Y%19,b=Math.floor(Y/100),c=Y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;return new Date(Y,month-1,day)}
+const easterCache={};
+function easterOf(Y){return easterCache[Y]||(easterCache[Y]=easterSunday(Y))}
+function holidayName(k){
+ const Y=+k.slice(0,4),md=k.slice(5);
+ if(NATIONAL_FIXED[md])return NATIONAL_FIXED[md];
+ const e=easterOf(Y);
+ if(keyOf(addDays(e,-2))===k)return 'Paixão de Cristo (Sexta-feira Santa)';
+ for(const h of data.holidays){
+  if(h.offset!==undefined){if(keyOf(addDays(e,h.offset))===k)return h.name}
+  else if(h.date===md||h.date===k)return h.name
+ }
+ return '';
+}
+function cleanHolidays(list){
+ const out=[];
+ (Array.isArray(list)?list:[]).forEach(h=>{
+  if(!h||typeof h!=='object')return;
+  const name=String(h.name||'').trim().slice(0,60);if(!name)return;
+  if(Number.isInteger(h.offset)&&h.offset>=-60&&h.offset<=100)out.push({name,offset:h.offset});
+  else if(typeof h.date==='string'&&(/^\d\d-\d\d$/.test(h.date)||/^\d{4}-\d\d-\d\d$/.test(h.date)))out.push({name,date:h.date});
+ });
+ return out;
+}
+function sameHoliday(a,b){return a.offset!==undefined?a.offset===b.offset:(b.offset===undefined&&a.date===b.date)}
+function addHoliday(h){if(data.holidays.some(x=>sameHoliday(x,h)))return false;data.holidays.push(h);return true}
+function holidayWhen(h,y){
+ if(h.offset!==undefined)return dmy(addDays(easterOf(y),h.offset))+' (móvel)';
+ if(h.date.length===5)return h.date.slice(3)+'/'+h.date.slice(0,2)+' (todo ano)';
+ const p=h.date.split('-');return p[2]+'/'+p[1]+'/'+p[0];
+}
+function renderHolidays(y){
+ $('holidayList').innerHTML=data.holidays.length?data.holidays.map((h,i)=>'<div class="hrow"><span><b>'+escapeHtml(h.name)+'</b> · '+holidayWhen(h,y)+'</span><button class="danger" data-hi="'+i+'">Remover</button></div>').join(''):'<div class="help">Nenhum feriado adicionado ainda.</div>';
+ $('holidayAllTitle').textContent='Ver todos os feriados de '+y;
+ let all='';
+ for(let m=0;m<12;m++)for(let d=1,n=new Date(y,m+1,0).getDate();d<=n;d++){const k=keyDate(y,m,d),nm=holidayName(k);if(nm)all+='<div class="hrow"><span><b>'+pad(d)+'/'+pad(m+1)+' '+weekdays[new Date(y,m,d).getDay()]+'</b> · '+escapeHtml(nm)+'</span></div>'}
+ $('holidayAll').innerHTML=all||'<div class="help">Nenhum feriado.</div>';
+}
+$('holidayList').addEventListener('click',e=>{const b=e.target.closest('[data-hi]');if(!b)return;const h=data.holidays[+b.dataset.hi];if(!h||!confirm('Remover "'+h.name+'"?'))return;data.holidays.splice(+b.dataset.hi,1);save();render();toast('Feriado removido')});
+$('hAdd').onclick=()=>{
+ const name=$('hName').value.trim(),date=$('hDate').value;
+ if(!name){toast('Digite o nome do feriado');return}
+ if(!date){toast('Escolha a data');return}
+ const h={name:name.slice(0,60),date:$('hYearly').checked?date.slice(5):date};
+ if(!addHoliday(h)){toast('Esse feriado já existe');return}
+ $('hName').value='';$('hDate').value='';save();render();toast('Feriado adicionado');
+};
+$('hAddMov').onclick=()=>{const sel=$('hMov'),h={name:sel.options[sel.selectedIndex].text,offset:+sel.value};if(!addHoliday(h)){toast('Esse feriado já existe');return}save();render();toast('Feriado adicionado')};
+$('hPreset').onclick=()=>{let n=0;[{name:'Assunção de Nossa Senhora (Belo Horizonte)',date:'08-15'},{name:'Nossa Senhora da Conceição (Belo Horizonte)',date:'12-08'}].forEach(h=>{if(addHoliday(h))n++});save();render();toast(n?n+' feriado(s) adicionado(s)':'Já estavam adicionados')};
+
+/* ---------- registros do dia ---------- */
+const isSat=k=>new Date(k+'T12:00:00').getDay()===6;
+function workDef(k){const s=data.settings;return isSat(k)?{start:s.satStart,end:s.satEnd}:{start:s.start,end:s.end}}
+function dutyDef(k){const s=data.settings,o=new Date(k+'T12:00:00').getDay()===0?s.dutySun:s.duty;return{dutyStart1:o.s1,dutyEnd1:o.e1,dutyStart2:o.s2,dutyEnd2:o.e2}}
+function defaultDay(k){
+ const hol=holidayName(k);
+ const dow=new Date(k+'T12:00:00').getDay();
+ const restDow=dow===0||(dow===6&&data.settings.saturday!=='Trabalho');
+ if(hol)return{status:restDow?'Repouso':'Feriado',start:'',end:'',note:hol};
+ if(dow===0)return{status:'Repouso',start:'',end:'',note:''};
+ if(dow===6&&data.settings.saturday!=='Trabalho')return{status:'Repouso',start:'',end:'',note:''};
+ const w=workDef(k);return{status:'Trabalho',start:w.start,end:w.end,note:''};
+}
+function clean(k,raw){
+ const base=defaultDay(k),r=raw&&typeof raw==='object'?raw:{};
+ const status=STATUSES.includes(r.status)?r.status:base.status;
+ const v={status,start:'',end:'',note:String(r.note===undefined?base.note:r.note).slice(0,300),dutyEnabled:status==='Plantão'||!!r.dutyEnabled};
+ if(status==='Trabalho'||status==='Consulta'){
+  const w=workDef(k);
+  v.start=isTime(r.start)?r.start:(r.start===''?'':w.start);
+  v.end=isTime(r.end)?r.end:(r.end===''?'':w.end);
+  if(Number.isFinite(r.break)&&r.break>=0)v.break=r.break;
+ }
+ if(status==='Consulta'){v.consStart=isTime(r.consStart)?r.consStart:'';v.consEnd=isTime(r.consEnd)?r.consEnd:''}
+ if(v.dutyEnabled){const dd=dutyDef(k),none=DUTY_KEYS.every(f=>!r[f]);DUTY_KEYS.forEach(f=>v[f]=none?dd[f]:(isTime(r[f])?r[f]:''))}
+ return v;
+}
 function getDay(k){return clean(k,data.days[k])}
 function isDefault(k,v){const b=defaultDay(k);return !v.dutyEnabled&&v.break===undefined&&v.status===b.status&&v.start===b.start&&v.end===b.end&&v.note===b.note}
 function setDay(k,v){const c=clean(k,v);if(isDefault(k,c))delete data.days[k];else data.days[k]=c}
 function normalizeAll(days){const src=days&&typeof days==='object'?days:{};data.days={};Object.keys(src).forEach(k=>{if(/^\d{4}-\d\d-\d\d$/.test(k))setDay(k,src[k])})}
+
+/* ---------- horas ---------- */
 function span(a,b){if(!isTime(a)||!isTime(b))return 0;const m=timeMin(b)-timeMin(a);return m<0?m+1440:m}
-function workMinutes(k,v){if(v.status!=='Trabalho')return 0;const pause=v.break!==undefined?v.break:(new Date(k+'T12:00:00').getDay()===6?60:90);return Math.max(0,span(v.start,v.end)-pause)}
+function overlap(a,b,c,d){if(!isTime(a)||!isTime(b)||!isTime(c)||!isTime(d))return 0;return Math.max(0,Math.min(timeMin(b),timeMin(d))-Math.max(timeMin(a),timeMin(c)))}
+function workMinutes(k,v){
+ if(v.status!=='Trabalho'&&v.status!=='Consulta')return 0;
+ const s=data.settings,pause=v.break!==undefined?v.break:(isSat(k)?s.satBreak:s.breakMin);
+ let m=span(v.start,v.end)-pause;
+ if(v.status==='Consulta')m-=overlap(v.start,v.end,v.consStart,v.consEnd);
+ return Math.max(0,m);
+}
 function dutyMinutes(v){return v.dutyEnabled?span(v.dutyStart1,v.dutyEnd1)+span(v.dutyStart2,v.dutyEnd2):0}
 function dutyText(v){return [[v.dutyStart1,v.dutyEnd1],[v.dutyStart2,v.dutyEnd2]].filter(p=>p[0]&&p[1]).map(p=>p[0]+'–'+p[1]).join(' e ')}
-const fmt=m=>Math.floor(m/60)+'h'+(m%60?' '+pad(m%60)+'m':'');
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&typeof x==='object'){data.employee=String(x.employee||'Kauê');normalizeAll(x.days)}}catch(e){}}
-function save(silent){try{const j=JSON.stringify(data);localStorage.setItem(KEY,j);if(localStorage.getItem(KEY)!==j)throw new Error('verify');return true}catch(e){if(!silent&&!warned){warned=true;showWarn('Não foi possível salvar neste aparelho. O navegador pode estar bloqueando o armazenamento (aba privada ou arquivo aberto direto de outro app). Abra no Chrome ou Safari e faça um backup para não perder os dados.')}return false}}
-function keyDate(y,m,d){return y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
+
+/* ---------- armazenamento ---------- */
+function load(){
+ let x=null;
+ try{x=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+ if(!x||typeof x!=='object')x=null;
+ data.settings=cleanSettings(x&&x.settings);
+ data.holidays=cleanHolidays(x&&x.holidays);
+ data.employee=String((x&&x.employee)||'Kauê');
+ normalizeAll(x&&x.days);
+}
+function save(silent){
+ try{const j=JSON.stringify({employee:data.employee,days:data.days,settings:data.settings,holidays:data.holidays,version:3});localStorage.setItem(KEY,j);if(localStorage.getItem(KEY)!==j)throw new Error('verify');return true}
+ catch(e){if(!silent&&!warned){warned=true;showWarn('Não foi possível salvar neste aparelho. O navegador pode estar bloqueando o armazenamento (aba privada ou arquivo aberto direto de outro app). Abra no Chrome ou Safari e faça um backup para não perder os dados.')}return false}
+}
 function selected(){if(!$('month').value)setMonthNow();const [y,m]=$('month').value.split('-').map(Number);return{y,m:m-1}}
-function render(){const {y,m}=selected();if(document.activeElement!==$('employee'))$('employee').value=data.employee;updateWho();$('monthTitle').textContent=months[m][0].toUpperCase()+months[m].slice(1)+' de '+y;const first=new Date(y,m,1).getDay(),count=new Date(y,m+1,0).getDate();let html=weekdays.map(x=>'<div class="weekday">'+x+'</div>').join('')+'<div class="day empty"></div>'.repeat(first),list='';const totals={};STATUSES.forEach(s=>totals[s]=0);let work=0,duty=0,dutyDays=0;const now=new Date(),todayKey=keyDate(now.getFullYear(),now.getMonth(),now.getDate());for(let d=1;d<=count;d++){const k=keyDate(y,m,d),v=getDay(k),st=v.status,only=st==='Plantão';totals[st]++;if(v.dutyEnabled)dutyDays++;work+=workMinutes(k,v);duty+=dutyMinutes(v);const label=pad(d)+'/'+pad(m+1)+' '+weekdays[new Date(y,m,d).getDay()];const info=[st];if(st==='Trabalho'&&v.start&&v.end)info[0]+=' '+v.start+'–'+v.end;if(v.dutyEnabled)info.push((only?'':'Plantão ')+dutyText(v));if(v.note)info.push(v.note);html+='<button class="day'+(k===todayKey?' today':'')+(v.note?' has-note':'')+'" data-date="'+k+'" data-status="'+st+'" data-duty="'+(v.dutyEnabled?1:0)+'" aria-label="'+escapeHtml(label+': '+info.join(', '))+'"><span class="num">'+d+'</span><span class="st">'+(SHORT[st]||st)+'</span>'+(v.dutyEnabled&&!only?'<span class="tag">Plantão</span>':'')+'</button>';if(v.dutyEnabled||v.note)list+='<button class="item" data-date="'+k+'"><b>'+label+'</b><span>'+escapeHtml(info.join(' · '))+'</span></button>'}$('calendar').innerHTML=html;$('details').innerHTML=list||'<div class="help">Nenhum plantão ou observação neste mês.</div>';$('worked').textContent=totals.Trabalho;$('off').textContent=totals.Folga;$('rest').textContent=totals.Repouso;$('duty').textContent=dutyDays;$('hours').textContent=fmt(work);$('dutyHours').textContent=fmt(duty);const other=['Feriado','Férias','Afastamento','Outro'].filter(k=>totals[k]).map(k=>k+': '+totals[k]).concat(totals['Plantão']?['Somente plantão: '+totals['Plantão']]:[]).join(' · ');$('otherSummary').textContent=other}
+
+/* ---------- repouso semanal ---------- */
+function weekInfo(sun){
+ let rest=0,absent=0;
+ for(let i=0;i<7;i++){const st=getDay(keyOf(addDays(sun,i))).status;if(st==='Repouso')rest++;if(st==='Férias'||st==='Afastamento'||st==='Atestado')absent++}
+ return{rest,absent,end:addDays(sun,6)};
+}
+function renderWeeks(y,m,todayKey){
+ const t=data.settings.restTarget;
+ $('weekHelp').textContent='Meta: '+t+' repouso(s) por semana (domingo a sábado). Só dias marcados como Repouso contam.';
+ let sun=new Date(y,m,1);sun=addDays(sun,-sun.getDay());
+ const last=new Date(y,m+1,0);let h='';
+ while(sun<=last){
+  const w=weekInfo(sun),ended=keyOf(w.end)<todayKey;
+  let msg;
+  if(w.absent>0)msg='Repousos: '+w.rest+' · semana com ausência (sem alerta)';
+  else if(w.rest>=t)msg='<span class="ok">Repousos: '+w.rest+' de '+t+' ✓</span>';
+  else if(ended)msg='<span class="bad">Repousos: '+w.rest+' de '+t+' ⚠ faltou '+(t-w.rest)+'</span>';
+  else msg='Repousos: '+w.rest+' de '+t+' (semana em andamento)';
+  h+='<div class="item wk"><b>'+dmy(sun)+' – '+dmy(w.end)+'</b><span>'+msg+'</span></div>';
+  sun=addDays(sun,7);
+ }
+ $('weeks').innerHTML=h;
+}
+
+/* ---------- resumo anual ---------- */
+function renderYear(y,todayKey){
+ $('yearTitle').textContent='Resumo anual · '+y;
+ const tot={},cols=['Trabalho','Repouso','Folga','Plantão','Atestado','Consulta'];
+ STATUSES.forEach(s=>tot[s]=0);
+ let dutyDays=0,work=0,duty=0,rows='';
+ const tc={Trabalho:0,Repouso:0,Folga:0,duty:0,Atestado:0,Consulta:0};
+ for(let m=0;m<12;m++){
+  const c={Trabalho:0,Repouso:0,Folga:0,duty:0,Atestado:0,Consulta:0};let wm=0,dm=0;
+  for(let d=1,n=new Date(y,m+1,0).getDate();d<=n;d++){
+   const k=keyDate(y,m,d),v=getDay(k);tot[v.status]++;
+   if(c[v.status]!==undefined)c[v.status]++;
+   if(v.dutyEnabled){c.duty++;dutyDays++}
+   wm+=workMinutes(k,v);dm+=dutyMinutes(v);
+  }
+  work+=wm;duty+=dm;Object.keys(tc).forEach(x=>tc[x]+=c[x]);
+  rows+='<tr><td>'+months[m].slice(0,3)+'</td><td>'+c.Trabalho+'</td><td>'+c.Repouso+'</td><td>'+c.Folga+'</td><td>'+c.duty+'</td><td>'+c.Atestado+'</td><td>'+c.Consulta+'</td><td>'+fmt(wm)+'</td></tr>';
+ }
+ $('yearTable').innerHTML='<thead><tr><th>Mês</th><th>Trab.</th><th>Rep.</th><th>Folga</th><th>Plant.</th><th>Atest.</th><th>Cons.</th><th>Horas</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><td>Total</td><td>'+tc.Trabalho+'</td><td>'+tc.Repouso+'</td><td>'+tc.Folga+'</td><td>'+tc.duty+'</td><td>'+tc.Atestado+'</td><td>'+tc.Consulta+'</td><td>'+fmt(work)+'</td></tr></tfoot>';
+ let below=0,sun=new Date(y,0,1);while(sun.getDay()!==0)sun=addDays(sun,1);
+ while(sun.getFullYear()===y&&keyOf(addDays(sun,6))<todayKey){const w=weekInfo(sun);if(w.absent===0&&w.rest<data.settings.restTarget)below++;sun=addDays(sun,7)}
+ const parts=['Repousos no ano: '+tot.Repouso,'Semanas abaixo da meta (já encerradas): '+below,'Horas de plantão: '+fmt(duty)];
+ ['Feriado','Férias','Afastamento','Outro'].forEach(s=>{if(tot[s])parts.push(s+': '+tot[s]+' dia(s)')});
+ if(tot['Plantão'])parts.push('Somente plantão: '+tot['Plantão']);
+ $('yearOther').textContent=parts.join(' · ');
+}
+
+/* ---------- renderização ---------- */
 function updateWho(){$('who').textContent=data.employee}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function showTimeFields(){const st=$('status').value,only=st==='Plantão';$('dutyCheck').hidden=only;if(only)$('dutyEnabled').checked=true;$('workTimes').hidden=st!=='Trabalho';$('dutyTimes').hidden=!$('dutyEnabled').checked}
-function openDay(k){activeDate=k;const v=getDay(k),[y,m,d]=k.split('-');$('dayTitle').textContent=weekdays[new Date(k+'T12:00:00').getDay()]+', '+d+'/'+m+'/'+y;$('status').value=v.status;$('start').value=v.start||'08:00';$('end').value=v.end||'17:30';$('break').value=v.break===undefined?'':v.break;$('dutyEnabled').checked=v.dutyEnabled;DUTY_KEYS.forEach(f=>$(f).value=v.dutyEnabled?v[f]:DUTY_DEFAULT[f]);$('note').value=v.note;$('until').value='';$('until').min=k;showTimeFields();$('modal').classList.add('open')}
-function close(){ $('modal').classList.remove('open') }
-let previousStatus='';
+function render(){
+ const {y,m}=selected();
+ if(document.activeElement!==$('employee'))$('employee').value=data.employee;
+ updateWho();
+ $('monthTitle').textContent=months[m][0].toUpperCase()+months[m].slice(1)+' de '+y;
+ const first=new Date(y,m,1).getDay(),count=new Date(y,m+1,0).getDate();
+ let html=weekdays.map(x=>'<div class="weekday">'+x+'</div>').join('')+'<div class="day empty"></div>'.repeat(first),list='';
+ const totals={};STATUSES.forEach(s=>totals[s]=0);
+ let work=0,duty=0,dutyDays=0;
+ const now=new Date(),todayKey=keyOf(now);
+ for(let d=1;d<=count;d++){
+  const k=keyDate(y,m,d),v=getDay(k),st=v.status,only=st==='Plantão';
+  totals[st]++;if(v.dutyEnabled)dutyDays++;
+  work+=workMinutes(k,v);duty+=dutyMinutes(v);
+  const label=pad(d)+'/'+pad(m+1)+' '+weekdays[new Date(y,m,d).getDay()];
+  const info=[stLabel(st)];
+  if((st==='Trabalho'||st==='Consulta')&&v.start&&v.end)info[0]+=' '+v.start+'–'+v.end;
+  if(st==='Consulta'&&v.consStart&&v.consEnd)info.push('consulta '+v.consStart+'–'+v.consEnd);
+  if(v.dutyEnabled)info.push((only?'':'Plantão ')+dutyText(v));
+  if(v.note)info.push(v.note);
+  html+='<button class="day'+(k===todayKey?' today':'')+(v.note?' has-note':'')+'" data-date="'+k+'" data-status="'+st+'" data-duty="'+(v.dutyEnabled?1:0)+'" aria-label="'+escapeHtml(label+': '+info.join(', '))+'"><span class="num">'+d+'</span><span class="st">'+(SHORT[st]||st)+'</span>'+(v.dutyEnabled&&!only?'<span class="tag">Plantão</span>':'')+'</button>';
+  if(v.dutyEnabled||v.note||st==='Consulta')list+='<button class="item" data-date="'+k+'"><b>'+label+'</b><span>'+escapeHtml(info.join(' · '))+'</span></button>';
+ }
+ $('calendar').innerHTML=html;
+ $('details').innerHTML=list||'<div class="help">Nenhum plantão ou observação neste mês.</div>';
+ $('worked').textContent=totals.Trabalho;$('off').textContent=totals.Folga;$('rest').textContent=totals.Repouso;
+ $('restLbl').textContent='Repousos (meta ≈ '+Math.round(data.settings.restTarget*count/7)+')';
+ $('duty').textContent=dutyDays;$('hours').textContent=fmt(work);$('dutyHours').textContent=fmt(duty);
+ const other=['Feriado','Férias','Afastamento','Atestado','Consulta','Outro'].filter(k=>totals[k]).map(k=>stLabel(k)+': '+totals[k]).concat(totals['Plantão']?['Somente plantão: '+totals['Plantão']]:[]).join(' · ');
+ $('otherSummary').textContent=other;
+ renderWeeks(y,m,todayKey);renderYear(y,todayKey);renderHolidays(y);
+}
+
+/* ---------- edição do dia ---------- */
+function showTimeFields(){
+ const st=$('status').value,only=st==='Plantão';
+ $('dutyCheck').hidden=only;if(only)$('dutyEnabled').checked=true;
+ $('workTimes').hidden=!(st==='Trabalho'||st==='Consulta');
+ $('consTimes').hidden=st!=='Consulta';
+ $('atestadoHelp').hidden=st!=='Atestado';
+ $('dutyTimes').hidden=!$('dutyEnabled').checked;
+}
+function openDay(k){
+ activeDate=k;const v=getDay(k),w=workDef(k),dd=dutyDef(k),[y,m,d]=k.split('-');
+ $('dayTitle').textContent=weekdays[new Date(k+'T12:00:00').getDay()]+', '+d+'/'+m+'/'+y;
+ $('status').value=v.status;
+ $('start').value=v.start||w.start;$('end').value=v.end||w.end;
+ $('break').value=v.break===undefined?'':v.break;
+ $('consStart').value=v.consStart||'';$('consEnd').value=v.consEnd||'';
+ $('dutyEnabled').checked=v.dutyEnabled;
+ DUTY_KEYS.forEach(f=>$(f).value=v.dutyEnabled?v[f]:dd[f]);
+ $('note').value=v.note;$('until').value='';$('until').min=k;$('skipOff').checked=false;
+ previousStatus=v.status;showTimeFields();$('modal').classList.add('open');
+}
+function close(){$('modal').classList.remove('open')}
 $('status').addEventListener('focus',()=>previousStatus=$('status').value);
 $('status').addEventListener('change',()=>{const st=$('status').value;if(previousStatus==='Plantão'&&st!=='Plantão')$('dutyEnabled').checked=false;previousStatus=st;showTimeFields()});
 $('dutyEnabled').addEventListener('change',showTimeFields);
-function rangeKeys(from,to){const out=[],d=new Date(from+'T12:00:00');let k=from;while(k<=to&&out.length<367){out.push(k);d.setDate(d.getDate()+1);k=keyDate(d.getFullYear(),d.getMonth(),d.getDate())}return out}
-$('saveDay').onclick=()=>{const v={status:$('status').value,start:$('start').value,end:$('end').value,dutyEnabled:$('dutyEnabled').checked,note:$('note').value.trim()};if($('break').value!=='')v.break=Math.max(0,Number($('break').value));DUTY_KEYS.forEach(f=>v[f]=$(f).value);const until=$('until').value;if(until&&until<activeDate){toast('A data final é anterior ao dia escolhido');return}const keys=until?rangeKeys(activeDate,until):[activeDate];if(keys.length>1&&!confirm('Aplicar a '+keys.length+' dias seguidos, incluindo fins de semana e feriados? O que houver nesses dias será substituído.'))return;keys.forEach(k=>setDay(k,v));const ok=save();close();render();if(ok)toast(keys.length>1?keys.length+' dias salvos':'Dia salvo')};
+function rangeKeys(from,to){const out=[],d=new Date(from+'T12:00:00');let k=from;while(k<=to&&out.length<367){out.push(k);d.setDate(d.getDate()+1);k=keyOf(d)}return out}
+$('saveDay').onclick=()=>{
+ const v={status:$('status').value,start:$('start').value,end:$('end').value,dutyEnabled:$('dutyEnabled').checked,note:$('note').value.trim(),consStart:$('consStart').value,consEnd:$('consEnd').value};
+ if($('break').value!=='')v.break=Math.max(0,Number($('break').value));
+ DUTY_KEYS.forEach(f=>v[f]=$(f).value);
+ const until=$('until').value;
+ if(until&&until<activeDate){toast('A data final é anterior ao dia escolhido');return}
+ let keys=until?rangeKeys(activeDate,until):[activeDate];
+ if(until&&$('skipOff').checked)keys=keys.filter(k=>k===activeDate||!['Repouso','Feriado'].includes(getDay(k).status));
+ if(keys.length>1&&!confirm('Aplicar a '+keys.length+' dias'+($('skipOff').checked?'':', incluindo fins de semana e feriados')+'? O que houver nesses dias será substituído.'))return;
+ keys.forEach(k=>setDay(k,v));
+ const ok=save();close();render();
+ if(ok)toast(keys.length>1?keys.length+' dias salvos':'Dia salvo');
+};
 $('clearDay').onclick=()=>{delete data.days[activeDate];save();close();render();toast('Dia restaurado ao padrão')};
-$('close').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});['calendar','details'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-date]');if(b)openDay(b.dataset.date)}));$('modal').addEventListener('click',e=>{if(e.target===$('modal'))close()});
+$('close').onclick=close;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+['calendar','details'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-date]');if(b)openDay(b.dataset.date)}));
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))close()});
+
+/* ---------- nome, mês, navegação ---------- */
 const emp=$('employee');
 emp.addEventListener('input',()=>{const v=emp.value.trim();if(!v)return;data.employee=v;updateWho();if(save()){$('saved').textContent='✓ Nome salvo';clearTimeout(savedTimer);savedTimer=setTimeout(()=>{$('saved').textContent=''},2000)}});
 $('saveName').onclick=()=>{const v=emp.value.trim();if(!v){emp.value=data.employee;toast('Digite um nome para gravar');return}data.employee=v;updateWho();if(save())toast('Nome gravado: '+v)};
@@ -116,49 +491,98 @@ emp.addEventListener('blur',()=>{if(!emp.value.trim())emp.value=data.employee});
 emp.addEventListener('keydown',e=>{if(e.key==='Enter')emp.blur()});
 $('warnClose').onclick=()=>{$('warn').hidden=true};
 function setMonthNow(){const n=new Date();$('month').value=n.getFullYear()+'-'+pad(n.getMonth()+1)}
-$('today').onclick=()=>{setMonthNow();render();const t=document.querySelector('.day.today');if(t)t.scrollIntoView({block:'center',behavior:'smooth'})};$('editName').onclick=()=>{$('employee').focus();$('employee').select()};$('month').onchange=render;$('prev').onclick=()=>shiftMonth(-1);$('next').onclick=()=>shiftMonth(1);function shiftMonth(n){const {y,m}=selected(),d=new Date(y,m+n,1);$('month').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');render()}
+function shiftMonth(n){const {y,m}=selected(),d=new Date(y,m+n,1);$('month').value=d.getFullYear()+'-'+pad(d.getMonth()+1);render()}
+$('today').onclick=()=>{setMonthNow();render();const t=document.querySelector('.day.today');if(t)t.scrollIntoView({block:'center',behavior:'smooth'})};
+$('editName').onclick=()=>{$('employee').focus();$('employee').select()};
+$('month').onchange=render;$('prev').onclick=()=>shiftMonth(-1);$('next').onclick=()=>shiftMonth(1);
 $('print').onclick=()=>window.print();
-$('csv').onclick=()=>{const {y,m}=selected();const rows=[['Data','Funcionário','Situação','Entrada','Saída','Está de plantão?','Plantão início 1','Plantão fim 1','Plantão início 2','Plantão fim 2','Horas trabalhadas','Horas de plantão','Observações']];const hrs=n=>(n/60).toFixed(2).replace('.',',');for(let d=1,n=new Date(y,m+1,0).getDate();d<=n;d++){const k=keyDate(y,m,d),v=getDay(k);rows.push([pad(d)+'/'+pad(m+1)+'/'+y,data.employee,v.status,v.start,v.end,v.dutyEnabled?'Sim':'Não',v.dutyStart1||'',v.dutyEnd1||'',v.dutyStart2||'',v.dutyEnd2||'',hrs(workMinutes(k,v)),hrs(dutyMinutes(v)),v.note])}const safe=x=>{const t=String(x);return '"'+(/^[=+\-@]/.test(t)?"'"+t:t).replace(/"/g,'""')+'"'};download('jornada-'+y+'-'+pad(m+1)+'.csv','\ufeff'+rows.map(r=>r.map(safe).join(';')).join('\r\n'),'text/csv;charset=utf-8')};
-$('backup').onclick=()=>{const blob=JSON.stringify({employee:data.employee,days:data.days,version:2},null,2);const nm=data.employee.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/gi,'_');const t=new Date();download('backup-jornada-'+nm+'-'+keyDate(t.getFullYear(),t.getMonth(),t.getDate())+'.json',blob,'application/json');ls(BK_KEY,String(Date.now()));updateBackupInfo();toast('Backup gerado')};$('restore').onclick=()=>$('backupFile').click();$('backupFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const x=JSON.parse(await f.text());if(!x||typeof x.days!=='object')throw 0;if(!confirm('Restaurar este backup? Os dados atuais deste aparelho serão substituídos.'))return;data.employee=String(x.employee||data.employee);normalizeAll(x.days);save();render();toast('Backup restaurado')}catch(err){alert('Arquivo de backup inválido.')}};
-/* Tema */
+
+/* ---------- CSV e backup ---------- */
+function download(name,content,type){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('csv').onclick=()=>{
+ const {y,m}=selected();
+ const rows=[['Data','Funcionário','Situação','Entrada','Saída','Consulta início','Consulta fim','Está de plantão?','Plantão início 1','Plantão fim 1','Plantão início 2','Plantão fim 2','Horas trabalhadas','Horas de plantão','Observações']];
+ const hrs=n=>(n/60).toFixed(2).replace('.',',');
+ for(let d=1,n=new Date(y,m+1,0).getDate();d<=n;d++){const k=keyDate(y,m,d),v=getDay(k);rows.push([pad(d)+'/'+pad(m+1)+'/'+y,data.employee,stLabel(v.status),v.start,v.end,v.consStart||'',v.consEnd||'',v.dutyEnabled?'Sim':'Não',v.dutyStart1||'',v.dutyEnd1||'',v.dutyStart2||'',v.dutyEnd2||'',hrs(workMinutes(k,v)),hrs(dutyMinutes(v)),v.note])}
+ const safe=x=>{const t=String(x);return '"'+(/^[=+\-@]/.test(t)?"'"+t:t).replace(/"/g,'""')+'"'};
+ download('jornada-'+y+'-'+pad(m+1)+'.csv','\ufeff'+rows.map(r=>r.map(safe).join(';')).join('\r\n'),'text/csv;charset=utf-8');
+};
+$('backup').onclick=()=>{
+ const blob=JSON.stringify({employee:data.employee,days:data.days,settings:data.settings,holidays:data.holidays,version:3},null,2);
+ const nm=data.employee.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/gi,'_'),t=new Date();
+ download('backup-jornada-'+nm+'-'+keyOf(t)+'.json',blob,'application/json');
+ ls(BK_KEY,String(Date.now()));updateBackupInfo();toast('Backup gerado');
+};
+$('restore').onclick=()=>$('backupFile').click();
+$('backupFile').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{
+  const x=JSON.parse(await f.text());
+  if(!x||typeof x.days!=='object')throw 0;
+  if(!confirm('Restaurar este backup? Os dados atuais deste aparelho serão substituídos.'))return;
+  data.employee=String(x.employee||data.employee);
+  if(x.settings)data.settings=cleanSettings(x.settings);
+  if(x.holidays)data.holidays=cleanHolidays(x.holidays);
+  normalizeAll(x.days);save();populateSettings();render();toast('Backup restaurado');
+ }catch(err){alert('Arquivo de backup inválido.')}
+};
+function updateBackupInfo(){const t=ls(BK_KEY),el=$('backupInfo');if(!t){el.textContent='Você ainda não fez backup neste aparelho.';return}const d=new Date(+t),days=Math.floor((Date.now()-d)/864e5);el.textContent='Último backup: '+d.toLocaleDateString('pt-BR')+(days>=30?' — já faz mais de 30 dias, vale fazer outro.':'.')}
+
+/* ---------- tema ---------- */
 function applyTheme(t){document.documentElement.dataset.theme=t;$('theme').textContent=t==='dark'?'☀️ Claro':'🌙 Escuro';document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#0e1514':'#145b50'}
 $('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';ls('jornada_kf_tema',t);applyTheme(t)};
 applyTheme(document.documentElement.dataset.theme||'light');
 
-/* Imagem do mês (sempre em cores claras, desenhada no próprio aparelho) */
-const IMG={Trabalho:['#c6ecd2','#7cc795'],Folga:['#ffdcb5','#eaa25a'],Repouso:['#d3e3ff','#8fb2f0'],'Plantão':['#ffc9c9','#e2605f'],Feriado:['#fff0a0','#e0c94f'],'Férias':['#e4d7ff','#b79cf0'],Afastamento:['#e2e2e2','#b0b0b0'],Outro:['#f3e4d7','#bfa288']};
-function monthImage(){const {y,m}=selected(),count=new Date(y,m+1,0).getDate(),first=new Date(y,m,1).getDay(),W=1080,P=40,G=10,cw=(W-2*P-6*G)/7,ch=124;const days=[],duties=[];for(let d=1;d<=count;d++){const k=keyDate(y,m,d),v=getDay(k);days.push(v);if(v.dutyEnabled)duties.push(pad(d)+'/'+pad(m+1)+' '+weekdays[(first+d-1)%7]+'  ·  '+(dutyText(v)||'sem horário'))}
-const rows=Math.ceil((first+count)/7),calY=236,sumY=calY+rows*(ch+G)+78,listY=sumY+270,H=listY+(duties.length?60+duties.length*40:0)+50;
-const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
-const text=(t,x,yy,size,color,weight,align,max)=>{c.font=(weight||400)+' '+size+'px system-ui,-apple-system,"Segoe UI",sans-serif';c.fillStyle=color||'#172b28';c.textAlign=align||'left';c.fillText(t,x,yy,max)};
-const box=(x,yy,w,h,r,fill,stroke)=>{c.beginPath();c.moveTo(x+r,yy);c.arcTo(x+w,yy,x+w,yy+h,r);c.arcTo(x+w,yy+h,x,yy+h,r);c.arcTo(x,yy+h,x,yy,r);c.arcTo(x,yy,x+w,yy,r);c.closePath();c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke()}};
-c.fillStyle='#fff';c.fillRect(0,0,W,H);
-text('Controle Jornada KF',P,70,44,'#145b50',800);text(data.employee,P,116,30,'#172b28',600,'left',W-2*P);
-text(months[m][0].toUpperCase()+months[m].slice(1)+' de '+y,W/2,178,36,'#172b28',750,'center');
-weekdays.forEach((d,i)=>text(d,P+i*(cw+G)+cw/2,calY-12,22,'#647571',700,'center'));
-days.forEach((v,i)=>{const pos=first+i,x=P+(pos%7)*(cw+G),yy=calY+Math.floor(pos/7)*(ch+G),[fill,line]=IMG[v.status],band=v.dutyEnabled&&v.status!=='Plantão';box(x,yy,cw,ch,14,fill,band?IMG['Plantão'][1]:line);if(band){c.save();c.clip();c.fillStyle=IMG['Plantão'][0];c.fillRect(x+1,yy+ch-40,cw-2,39);c.restore();text('Plantão',x+cw/2,yy+ch-13,21,'#8c1d1b',700,'center')}text(String(i+1),x+cw/2,yy+38,30,'#172b28',750,'center');text(SHORT[v.status]||v.status,x+cw/2,yy+68,22,'#172b28',500,'center',cw-8)});
-let lx=P,ly=calY+rows*(ch+G)+26;STATUSES.filter(st=>days.some(v=>v.status===st)).forEach(st=>{c.font='400 20px system-ui,sans-serif';const w=c.measureText(st).width+50;if(lx+w>W-P){lx=P;ly+=30}box(lx,ly-17,20,20,5,IMG[st][0],IMG[st][1]);text(st,lx+28,ly,20,'#647571');lx+=w});
-text('Resumo do mês',P,sumY,32,'#172b28',750);
-[['worked','Dias de trabalho'],['off','Folgas'],['rest','Repousos'],['duty','Dias com plantão'],['hours','Horas trabalhadas'],['dutyHours','Horas de plantão']].forEach(([id,label],i)=>{const w=(W-2*P-2*G)/3,x=P+(i%3)*(w+G),yy=sumY+20+Math.floor(i/3)*(110+G);box(x,yy,w,110,14,'#f7faf8','#dce5e1');text($(id).textContent,x+18,yy+55,40,'#172b28',750);text(label,x+18,yy+90,22,'#647571')});
-if(duties.length){text('Plantões',P,listY+20,32,'#172b28',750);duties.forEach((t,i)=>text(t,P,listY+66+i*40,25,'#172b28',400,'left',W-2*P))}
-return{cv,name:'jornada-kf-'+y+'-'+pad(m+1)+'.png',title:'Jornada KF · '+months[m]+' de '+y}}
-/* Conversão síncrona: o compartilhamento precisa acontecer no mesmo toque. */
+/* ---------- imagem do mês (sempre em cores claras) ---------- */
+const IMG={Trabalho:['#c6ecd2','#7cc795'],Folga:['#ffdcb5','#eaa25a'],Repouso:['#d3e3ff','#8fb2f0'],'Plantão':['#ffc9c9','#e2605f'],Feriado:['#fff0a0','#e0c94f'],'Férias':['#e4d7ff','#b79cf0'],Afastamento:['#e2e2e2','#b0b0b0'],Atestado:['#ffd3ea','#e58bbd'],Consulta:['#c9f0f5','#62bfcc'],Outro:['#f3e4d7','#bfa288']};
+function monthImage(){
+ const {y,m}=selected(),count=new Date(y,m+1,0).getDate(),first=new Date(y,m,1).getDay(),W=1080,P=40,G=10,cw=(W-2*P-6*G)/7,ch=124;
+ const days=[],duties=[];
+ for(let d=1;d<=count;d++){const k=keyDate(y,m,d),v=getDay(k);days.push(v);if(v.dutyEnabled)duties.push(pad(d)+'/'+pad(m+1)+' '+weekdays[(first+d-1)%7]+'  ·  '+(dutyText(v)||'sem horário'))}
+ const rows=Math.ceil((first+count)/7),calY=236,sumY=calY+rows*(ch+G)+78,listY=sumY+270,H=listY+(duties.length?60+duties.length*40:0)+50;
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ const text=(t,x,yy,size,color,weight,align,max)=>{c.font=(weight||400)+' '+size+'px system-ui,-apple-system,"Segoe UI",sans-serif';c.fillStyle=color||'#172b28';c.textAlign=align||'left';c.fillText(t,x,yy,max)};
+ const box=(x,yy,w,h,r,fill,stroke)=>{c.beginPath();c.moveTo(x+r,yy);c.arcTo(x+w,yy,x+w,yy+h,r);c.arcTo(x+w,yy+h,x,yy+h,r);c.arcTo(x,yy+h,x,yy,r);c.arcTo(x,yy,x+w,yy,r);c.closePath();c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke()}};
+ c.fillStyle='#fff';c.fillRect(0,0,W,H);
+ text('Controle Jornada KF',P,70,44,'#145b50',800);text(data.employee,P,116,30,'#172b28',600,'left',W-2*P);
+ text(months[m][0].toUpperCase()+months[m].slice(1)+' de '+y,W/2,178,36,'#172b28',750,'center');
+ weekdays.forEach((d,i)=>text(d,P+i*(cw+G)+cw/2,calY-12,22,'#647571',700,'center'));
+ days.forEach((v,i)=>{
+  const pos=first+i,x=P+(pos%7)*(cw+G),yy=calY+Math.floor(pos/7)*(ch+G),[fill,line]=IMG[v.status],band=v.dutyEnabled&&v.status!=='Plantão';
+  box(x,yy,cw,ch,14,fill,band?IMG['Plantão'][1]:line);
+  if(band){c.save();c.clip();c.fillStyle=IMG['Plantão'][0];c.fillRect(x+1,yy+ch-40,cw-2,39);c.restore();text('Plantão',x+cw/2,yy+ch-13,21,'#8c1d1b',700,'center')}
+  text(String(i+1),x+cw/2,yy+38,30,'#172b28',750,'center');text(SHORT[v.status]||v.status,x+cw/2,yy+68,22,'#172b28',500,'center',cw-8);
+ });
+ let lx=P,ly=calY+rows*(ch+G)+26;
+ STATUSES.filter(st=>days.some(v=>v.status===st)).forEach(st=>{c.font='400 20px system-ui,sans-serif';const lab=stLabel(st),w=c.measureText(lab).width+50;if(lx+w>W-P){lx=P;ly+=30}box(lx,ly-17,20,20,5,IMG[st][0],IMG[st][1]);text(lab,lx+28,ly,20,'#647571');lx+=w});
+ text('Resumo do mês',P,sumY,32,'#172b28',750);
+ [['worked','Dias de trabalho'],['off','Folgas'],['rest','Repousos'],['duty','Dias com plantão'],['hours','Horas trabalhadas'],['dutyHours','Horas de plantão']].forEach(([id,label],i)=>{const w=(W-2*P-2*G)/3,x=P+(i%3)*(w+G),yy=sumY+20+Math.floor(i/3)*(110+G);box(x,yy,w,110,14,'#f7faf8','#dce5e1');text($(id).textContent,x+18,yy+55,40,'#172b28',750);text(label,x+18,yy+90,22,'#647571')});
+ if(duties.length){text('Plantões',P,listY+20,32,'#172b28',750);duties.forEach((t,i)=>text(t,P,listY+66+i*40,25,'#172b28',400,'left',W-2*P))}
+ return{cv,name:'jornada-kf-'+y+'-'+pad(m+1)+'.png',title:'Jornada KF · '+months[m]+' de '+y};
+}
 function pngFile(){const {cv,name,title}=monthImage(),bin=atob(cv.toDataURL('image/png').split(',')[1]),buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);return{file:new File([buf],name,{type:'image/png'}),title}}
 function saveImage(file){download(file.name,file,'image/png')}
 $('saveImg').onclick=()=>{saveImage(pngFile().file);toast('Imagem gerada')};
 $('shareImg').onclick=async()=>{const {file,title}=pngFile();if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title});return}catch(e){if(e.name==='AbortError')return}}saveImage(file);toast('Imagem salva. Anexe no WhatsApp.')};
-function timeMin(t){const a=(t||'0:0').split(':').map(Number);return a[0]*60+a[1]}
-function download(name,content,type){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function updateBackupInfo(){const t=ls(BK_KEY),el=$('backupInfo');if(!t){el.textContent='Você ainda não fez backup neste aparelho.';return}const d=new Date(+t),days=Math.floor((Date.now()-d)/864e5);el.textContent='Último backup: '+d.toLocaleDateString('pt-BR')+(days>=30?' — já faz mais de 30 dias, vale fazer outro.':'.')}
-let deferredInstall=null;const standalone=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+
+/* ---------- instalação (PWA) ---------- */
+let deferredInstall=null;
+const standalone=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-function updateInstall(){if(standalone()){$('installCard').hidden=true;return}$('install').hidden=!deferredInstall;$('installHelp').textContent=isIOS?'No iPhone: abra esta página no Safari, toque em Compartilhar (quadrado com seta para cima) e escolha "Adicionar à Tela de Início".':'No Android (Chrome): toque no menu ⋮ e escolha "Adicionar à tela inicial". Se o arquivo foi aberto direto do celular, o atalho pode não manter os dados: faça backup com frequência.'}
+function updateInstall(){
+ if(standalone()){$('installCard').hidden=true;return}
+ $('install').hidden=!deferredInstall;
+ $('installHelp').textContent=isIOS?'No iPhone: abra esta página no Safari, toque em Compartilhar (quadrado com seta para cima) e escolha "Adicionar à Tela de Início".':'No Android (Chrome): toque no menu ⋮ e escolha "Instalar app" ou "Adicionar à tela inicial". Para funcionar offline, abra pelo endereço (https) onde o arquivo está hospedado, e não direto do celular.';
+}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;updateInstall()});
 window.addEventListener('appinstalled',()=>{deferredInstall=null;$('installCard').hidden=true;toast('App instalado')});
 $('install').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;updateInstall()};
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-load();setMonthNow();$('employee').value=data.employee;render();updateBackupInfo();updateInstall();
-if(location.protocol==='file:')showWarn('Você abriu o arquivo direto do aparelho. Em alguns navegadores os dados podem não ser guardados nesse modo. Depois de gravar o nome, feche e reabra para conferir, e faça backups com frequência.');
+
+/* ---------- início ---------- */
+load();setMonthNow();populateSettings();$('employee').value=data.employee;render();updateBackupInfo();updateInstall();
+if(location.protocol==='file:')showWarn('Você abriu o arquivo direto do aparelho. Em alguns navegadores os dados podem não ser guardados nesse modo e o modo offline/instalável não funciona. Depois de gravar o nome, feche e reabra para conferir, e faça backups com frequência.');
 })();
-</script><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 </body></html>
