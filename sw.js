@@ -1,6 +1,6 @@
 /* Service worker do Controle Jornada KF: deixa o app abrir offline.
    Ao publicar uma nova versão do index.html, troque o número em CACHE. */
-const CACHE = 'jornada-kf-v3';
+const CACHE = 'jornada-kf-v4';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
