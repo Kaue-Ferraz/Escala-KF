@@ -740,7 +740,7 @@ $('mgrFile').onchange=async e=>{
  mgSave();mgRender();
  toast((ok.length?ok.length+' escala(s) importada(s)':'Nenhuma escala importada')+(bad?' · '+bad+' arquivo(s) inválido(s)':''));
 };
-const MG_SHORT={'Implantação':'Implant.','Plantão':'Plant.',Atestado:'Atest.',Afastamento:'Afast.','Férias':'Fér.',Trabalho:'Trab.'};
+const MG_SHORT={Repouso:'Rep.',Feriado:'Fer.',Outro:'Out.','Implantação':'Implant.','Plantão':'Plant.',Atestado:'Atest.',Afastamento:'Afast.','Férias':'Fér.',Trabalho:'Trab.'};
 let mgView='cal',mgDay='';
 function mgGroups(mem,k){const g={};mem.forEach(([id,p])=>{const o=p.months[mgYM]&&p.months[mgYM].days[k];if(!o)return;if(o.p||o.s==='Plantão')(g['Plantão']=g['Plantão']||[]).push(p.name+(o.t?' '+o.t:''));if(o.s!=='Plantão')(g[o.s]=g[o.s]||[]).push(p.name)});return g}
 function mgRow(k,g,todayKey,all){
@@ -761,7 +761,7 @@ function mgRender(){
   const k=keyDate(y,m,d);
   if(mgView==='list')list+=mgRow(k,mgGroups(mem,k),todayKey);
   else{
-   const g=mgGroups(mem,k),chips=MG_ORDER.filter(x=>g[x]&&(mgFilter==='all'?!['Repouso','Feriado','Outro'].includes(x):mgFilter===x)).map(x=>'<span class="cc" data-status="'+x+'"><b>'+g[x].length+'</b> '+(MG_SHORT[x]||x)+'</span>').join('');
+   const g=mgGroups(mem,k),chips=MG_ORDER.filter(x=>g[x]&&(mgFilter==='all'||mgFilter===x)).map(x=>'<span class="cc" data-status="'+x+'"><b>'+g[x].length+'</b> '+(MG_SHORT[x]||x)+'</span>').join('');
    cal+='<button class="mcell'+(k===todayKey?' today':'')+(k===mgDay?' sel':'')+'" data-k="'+k+'"><span class="n">'+d+'</span>'+chips+'</button>';
   }
  }
